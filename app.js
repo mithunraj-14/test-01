@@ -315,6 +315,7 @@
 
     const craft = getFeaturedCraft();
     if (!craft) return;
+    const isSaved = state.savedIds.has(craft.id);
 
     heroEl.innerHTML = `
       <div class="hero-card__media" style="background: ${escapeHtml(craft.fallbackGradient)};">
@@ -327,6 +328,15 @@
           <span class="badge badge--dark">Featured Craft</span>
           ${craft.giTag ? '<span class="badge badge--gi">GI · ' + escapeHtml(craft.giYear) + '</span>' : ''}
         </div>
+        <button
+          type="button"
+          class="save-btn hero-save-btn ${isSaved ? 'is-saved' : ''}"
+          data-toggle-save="${escapeHtml(craft.id)}"
+          aria-label="${isSaved ? 'Remove' : 'Save'} ${escapeHtml(craft.name)}"
+          aria-pressed="${isSaved}"
+        >
+          ${ICON_HEART}
+        </button>
       </div>
       <div class="hero-card__body">
         <span class="hero-card__meta">${escapeHtml(craft.regionLabel)} · ${escapeHtml(craft.state)}</span>
@@ -463,7 +473,9 @@
       countEl.textContent = `${crafts.length} images`;
     }
 
-    grid.innerHTML = crafts.map((craft) => `
+    grid.innerHTML = crafts.map((craft) => {
+      const isSaved = state.savedIds.has(craft.id);
+      return `
       <figure
         class="gallery-tile"
         data-open-craft="${escapeHtml(craft.id)}"
@@ -478,13 +490,23 @@
           loading="lazy"
           onerror="this.style.opacity='0'"
         />
+        <button
+          type="button"
+          class="save-btn ${isSaved ? 'is-saved' : ''}"
+          data-toggle-save="${escapeHtml(craft.id)}"
+          aria-label="${isSaved ? 'Remove' : 'Save'} ${escapeHtml(craft.name)}"
+          aria-pressed="${isSaved}"
+        >
+          ${ICON_HEART}
+        </button>
         <div class="gallery-tile__scrim" aria-hidden="true"></div>
         <figcaption class="gallery-tile__caption">
           <span class="gallery-tile__state">${escapeHtml(craft.state)}</span>
           <span class="gallery-tile__name">${escapeHtml(craft.name)}</span>
         </figcaption>
       </figure>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function renderExplore() {
@@ -775,6 +797,8 @@
     }
 
     const statsEl = document.getElementById('savedStats');
+    const toolbarEl = document.getElementById('savedToolbar');
+    const countTextEl = document.getElementById('savedCountText');
     const gridEl = document.getElementById('savedGrid');
     const emptyEl = document.getElementById('savedEmpty');
 
@@ -791,12 +815,17 @@
     if (pGi) pGi.textContent = String(giCount);
 
     if (count === 0) {
+      if (toolbarEl) toolbarEl.hidden = true;
       statsEl.hidden = true;
       gridEl.innerHTML = '';
       emptyEl.hidden = false;
       return;
     }
 
+    if (toolbarEl) toolbarEl.hidden = false;
+    if (countTextEl) {
+      countTextEl.textContent = `${count} ${count === 1 ? 'favourite saved' : 'favourites saved'}`;
+    }
     statsEl.hidden = false;
     statsEl.innerHTML = `
       <div class="stat-tile">
@@ -1344,6 +1373,22 @@
       brandHome.addEventListener('click', (e) => {
         e.preventDefault();
         showWelcome();
+      });
+    }
+
+    // Clear all saved favourites (Prompt 14)
+    const clearAllSavedBtn = document.getElementById('clearAllSavedBtn');
+    if (clearAllSavedBtn) {
+      clearAllSavedBtn.addEventListener('click', () => {
+        if (!state.savedIds.size) return;
+        state.savedIds.clear();
+        persistSaved();
+        renderExplore();
+        renderRegions();
+        renderStatesPage();
+        renderSaved();
+        if (state.openCraftId) renderDetailSheet();
+        showToast('Cleared all saved favourites');
       });
     }
 
