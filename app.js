@@ -25,6 +25,8 @@
     activeRegion: 'south',
     activeState: 'all',
     selectedExplorerState: 'Tamil Nadu',
+    savedFilter: 'all',
+    savedSort: 'recent',
     savedIds: loadSaved(),
     theme: loadTheme(),
     openCraftId: null,
@@ -781,7 +783,8 @@
   }
 
   function renderSaved() {
-    const savedCrafts = crafts.filter((c) => state.savedIds.has(c.id));
+    const savedOrder = [...state.savedIds].reverse();
+    const savedCrafts = savedOrder.map((id) => getCraftById(id)).filter(Boolean);
     const count = savedCrafts.length;
 
     // Update nav badges
@@ -799,6 +802,8 @@
     const statsEl = document.getElementById('savedStats');
     const toolbarEl = document.getElementById('savedToolbar');
     const countTextEl = document.getElementById('savedCountText');
+    const filterStrip = document.getElementById('savedFilterStrip');
+    const sortSelect = document.getElementById('savedSortSelect');
     const gridEl = document.getElementById('savedGrid');
     const emptyEl = document.getElementById('savedEmpty');
 
@@ -815,7 +820,9 @@
     if (pGi) pGi.textContent = String(giCount);
 
     if (count === 0) {
+      state.savedFilter = 'all';
       if (toolbarEl) toolbarEl.hidden = true;
+      if (filterStrip) filterStrip.hidden = true;
       statsEl.hidden = true;
       gridEl.innerHTML = '';
       emptyEl.hidden = false;
@@ -826,6 +833,45 @@
     if (countTextEl) {
       countTextEl.textContent = `${count} ${count === 1 ? 'favourite saved' : 'favourites saved'}`;
     }
+    if (sortSelect && sortSelect.value !== state.savedSort) {
+      sortSelect.value = state.savedSort;
+    }
+
+    // Dynamic category filters for saved crafts (Prompt 15)
+    const presentCatIds = [...new Set(savedCrafts.map((c) => c.category))];
+    if (state.savedFilter !== 'all' && !presentCatIds.includes(state.savedFilter)) {
+      state.savedFilter = 'all';
+    }
+    if (filterStrip) {
+      filterStrip.hidden = presentCatIds.length < 2;
+      const chipList = ['all', ...presentCatIds];
+      filterStrip.innerHTML = chipList.map((catId) => {
+        const catObj = categories.find((c) => c.id === catId);
+        const label = catId === 'all' ? 'All Saved' : (catObj ? catObj.label : catId);
+        const catCount = catId === 'all' ? count : savedCrafts.filter((c) => c.category === catId).length;
+        const isActive = state.savedFilter === catId;
+        return `
+          <button
+            type="button"
+            class="pill ${isActive ? 'is-active' : ''}"
+            role="tab"
+            aria-selected="${isActive}"
+            data-saved-filter="${escapeHtml(catId)}"
+          ><span>${escapeHtml(label)}</span><span class="pill__count">${catCount}</span></button>
+        `;
+      }).join('');
+    }
+
+    let displayed = state.savedFilter === 'all'
+      ? [...savedCrafts]
+      : savedCrafts.filter((c) => c.category === state.savedFilter);
+
+    if (state.savedSort === 'name') {
+      displayed.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (state.savedSort === 'state') {
+      displayed.sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
+    }
+
     statsEl.hidden = false;
     statsEl.innerHTML = `
       <div class="stat-tile">
@@ -843,7 +889,7 @@
     `;
 
     emptyEl.hidden = true;
-    gridEl.innerHTML = savedCrafts.map(renderCraftCard).join('');
+    gridEl.innerHTML = displayed.map(renderCraftCard).join('');
   }
 
   function renderGuide() {
@@ -1376,7 +1422,7 @@
       });
     }
 
-    // Clear all saved favourites (Prompt 14)
+    // Clear all saved favourites (Prompt 14 & 15)
     const clearAllSavedBtn = document.getElementById('clearAllSavedBtn');
     if (clearAllSavedBtn) {
       clearAllSavedBtn.addEventListener('click', () => {
@@ -1392,10 +1438,23 @@
       });
     }
 
-    // Explore from empty saved state
+    // Saved sort selector (Prompt 15)
+    const savedSortSelect = document.getElementById('savedSortSelect');
+    if (savedSortSelect) {
+      savedSortSelect.addEventListener('change', () => {
+        state.savedSort = savedSortSelect.value;
+        renderSaved();
+      });
+    }
+
+    // Explore & Browse by State from empty saved state
     const exploreFromSaved = document.getElementById('exploreFromSavedBtn');
     if (exploreFromSaved) {
       exploreFromSaved.addEventListener('click', () => switchTab('explore'));
+    }
+    const browseStatesFromSaved = document.getElementById('browseStatesFromSavedBtn');
+    if (browseStatesFromSaved) {
+      browseStatesFromSaved.addEventListener('click', () => switchTab('states'));
     }
 
     // See all popular crafts smooth scroll
@@ -1550,6 +1609,14 @@
       if (catBtn) {
         state.category = catBtn.getAttribute('data-category');
         renderExplore();
+        return;
+      }
+
+      // Saved page category filter chip (Prompt 15)
+      const savedFilterBtn = target.closest('[data-saved-filter]');
+      if (savedFilterBtn) {
+        state.savedFilter = savedFilterBtn.getAttribute('data-saved-filter');
+        renderSaved();
         return;
       }
 

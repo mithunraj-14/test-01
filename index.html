@@ -503,16 +503,27 @@
 
         <div class="saved-toolbar" id="savedToolbar" hidden>
           <span class="result-count" id="savedCountText">0 favourites saved</span>
-          <button type="button" class="text-link-btn" id="clearAllSavedBtn">Clear all</button>
+          <div class="saved-toolbar__actions">
+            <select id="savedSortSelect" class="saved-sort-select" aria-label="Sort saved handicrafts">
+              <option value="recent">Recently saved</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="state">By state</option>
+            </select>
+            <button type="button" class="text-link-btn" id="clearAllSavedBtn">Clear all</button>
+          </div>
         </div>
         <div class="saved-stats" id="savedStats" hidden></div>
+        <div class="pill-strip" id="savedFilterStrip" role="tablist" aria-label="Filter saved handicrafts by category" hidden></div>
         <div class="craft-grid" id="savedGrid"></div>
 
         <div class="empty-state" id="savedEmpty">
           <div class="empty-state__icon" aria-hidden="true">♡</div>
           <h3>Your craft board is empty</h3>
           <p>Tap the heart icon on any handicraft to bookmark it for future travel, study, or inspiration.</p>
-          <button type="button" class="btn btn--primary" id="exploreFromSavedBtn">Explore Crafts</button>
+          <div class="empty-state__actions">
+            <button type="button" class="btn btn--primary" id="exploreFromSavedBtn">Explore Crafts</button>
+            <button type="button" class="btn btn--secondary" id="browseStatesFromSavedBtn">Browse by State</button>
+          </div>
         </div>
       </section>
 
