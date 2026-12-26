@@ -1318,6 +1318,10 @@
     });
 
     const navHighlight = target === 'states' ? 'explore' : target;
+    if (state.openCraftId) {
+      state.openCraftId = null;
+      renderDetailSheet();
+    }
     document.querySelectorAll('[data-tab]').forEach((btn) => {
       const isActive = btn.getAttribute('data-tab') === navHighlight;
       btn.classList.toggle('is-active', isActive);
@@ -1358,6 +1362,10 @@
 
   // ---------- Welcome & Auth Screens ----------
   function showWelcome(updateHash = true) {
+    if (state.openCraftId) {
+      state.openCraftId = null;
+      renderDetailSheet();
+    }
     const screen = document.getElementById('welcomeScreen');
     const auth = document.getElementById('authScreen');
     if (auth) {
@@ -1393,6 +1401,10 @@
   }
 
   function showAuth(mode = 'login', updateHash = true) {
+    if (state.openCraftId) {
+      state.openCraftId = null;
+      renderDetailSheet();
+    }
     const screen = document.getElementById('welcomeScreen');
     const auth = document.getElementById('authScreen');
     if (screen) {
