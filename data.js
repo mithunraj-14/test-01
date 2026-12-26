@@ -192,7 +192,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Inspect the reverse side: true handloom Banarasi shows tidy floating threads between motifs rather than a uniform grid. Slight organic variations in the border repeat signal human hands.',
     care: 'Dry clean only. Refold every 4–6 months in unbleached muslin cloth so zari folds do not crease or oxidize. Avoid spraying perfume directly on metallic threads.',
-    artisanNote: 'Over 40,000 weaver households in Varanasi and nearby Mubarakpur sustain this living heritage across multi-generational karkhanas.'
+    artisanNote: 'Over 40,000 weaver households in Varanasi and nearby Mubarakpur sustain this living heritage across multi-generational karkhanas.',
+    artisanProfile: {
+      community: 'Varanasi Karigars & Bunkar Guilds',
+      experience: '15–40+ years of apprenticeship',
+      tools: 'Wooden pit loom, naksha graph cards, bamboo & brass shuttles',
+      skills: ['Naksha Patterning', 'Pit-Loom Weaving', 'Zari Interlacing', 'Silk Degumming'],
+      howCreated: 'Master designers plot floral geometry on perforated cards while two weavers coordinate shuttle throws in rhythm to lift gold zari threads across silk warps.'
+    }
   },
   {
     id: 'kashmiri-pashmina',
@@ -225,7 +232,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Genuine GI-tagged Kashmiri Pashmina carries a micro-stamped security label. Unlike glossy power-loom viscose blends, authentic Pashmina feels softly matte, warm, and slightly textured.',
     care: 'Hand wash gently only when needed in cool water with mild wool detergent; dry flat in shade. Store folded inside breathable cotton with dried neem leaves.',
-    artisanNote: 'Spinners, dyers, weavers, naqqash pattern drawers, and embroiderers form a delicate chain of five distinct crafts inside one shawl.'
+    artisanNote: 'Spinners, dyers, weavers, naqqash pattern drawers, and embroiderers form a delicate chain of five distinct crafts inside one shawl.',
+    artisanProfile: {
+      community: 'Changpa Herders & Srinagar Artisan Guilds',
+      experience: '10–35+ years across five hereditary crafts',
+      tools: 'Wooden yender spinning wheel, narrow handloom, fine Sozni needle',
+      skills: ['Hand-Spinning', 'Natural Dyeing', 'Delicate Weaving', 'Sozni Embroidery'],
+      howCreated: 'Changpa nomads comb soft winter fleece in Ladakh; Srinagar women hand-spin whisper-thin yarn before weavers and needlework masters complete reversible paisley motifs.'
+    }
   },
   {
     id: 'jaipur-blue-pottery',
@@ -258,7 +272,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Tap the rim gently: quartz-based ware gives a slightly brighter, crisp ring than porous terracotta, and the surface often shows tiny charming glaze pinholes.',
     care: 'Decorative items wipe clean with a damp soft cloth. Food-safe pieces should be hand-washed gently; avoid microwave ovens and sudden boiling-to-cold shifts.',
-    artisanNote: 'Revived in 20th-century Jaipur from historic Turko-Persian traditions, the craft now sustains dozens of rural family workshops around Kot Jewar.'
+    artisanNote: 'Revived in 20th-century Jaipur from historic Turko-Persian traditions, the craft now sustains dozens of rural family workshops around Kot Jewar.',
+    artisanProfile: {
+      community: 'Jaipur & Kot Jewar Pottery Artisans',
+      experience: '8–30+ years of kiln mastery',
+      tools: 'Plaster molds, river stone sanders, squirrel-hair brushes, wood-ash kiln',
+      skills: ['Quartz Dough Mixing', 'Plaster Molding', 'Mineral Brushwork', 'Low-Temp Glazing'],
+      howCreated: 'Artisans knead crushed quartz and glass instead of clay, mold each vessel by hand, paint floral motifs in cobalt and turquoise oxides, and glaze-fire gently at 800°C.'
+    }
   },
   {
     id: 'kutch-ajrakh',
@@ -291,7 +312,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'True natural Ajrakh has an earthy, slightly sweet scent of herbs and indigo, soft bleed near edges, and rich matte depth rather than plastic surface ink.',
     care: 'Wash separately in cool water for the first two washes using gentle pH-neutral soap. Dry in shade to preserve luminous indigo and madder tones.',
-    artisanNote: 'After the 2001 Gujarat earthquake, master Khatri printers rebuilt a thriving cooperative village aptly named Ajrakhpur near Bhuj.'
+    artisanNote: 'After the 2001 Gujarat earthquake, master Khatri printers rebuilt a thriving cooperative village aptly named Ajrakhpur near Bhuj.',
+    artisanProfile: {
+      community: 'Ajrakhpur Khatri Block-Printing Families',
+      experience: '12–40+ years of natural dye wisdom',
+      tools: 'Hand-carved teak blocks, dye vats, copper cauldrons, sunlit drying fields',
+      skills: ['Block Alignment', 'Resist Paste Mixing', 'Indigo Vat Tending', 'Natural Mordanting'],
+      howCreated: 'Printers stamp lime and gum resist symmetrically across both sides of cotton cloth, alternating indigo dips and boiled madder baths cured slowly under Kutch sunlight.'
+    }
   },
   {
     id: 'kanjeevaram-silk',
@@ -324,7 +352,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Look for the Silk Mark tag and a subtle zigzag join line where a contrast Korvai border meets the body. Pure silver zari ages warmly rather than flaking bright yellow.',
     care: 'Dry clean only. Store wrapped individually in soft cotton away from naphthalene balls and direct humidity. Air out gently once a year.',
-    artisanNote: 'Many Kanchipuram motifs echo stone carvings found inside the town’s ancient Pallava and Chola temples just steps from the looms.'
+    artisanNote: 'Many Kanchipuram motifs echo stone carvings found inside the town’s ancient Pallava and Chola temples just steps from the looms.',
+    artisanProfile: {
+      community: 'Kanchipuram Handloom Silk Weavers',
+      experience: '15–45+ years on traditional looms',
+      tools: 'Three-shuttle wooden loom, twisted warp frame, silk twisting spindle',
+      skills: ['Three-Ply Twisting', 'Korvai Interlocking', 'Petni Pallu Joining', 'Temple Motif Drafting'],
+      howCreated: 'Two weavers work opposite ends of the loom simultaneously, throwing three shuttles to fuse contrast zari borders seamlessly onto heavy mulberry silk.'
+    }
   },
   {
     id: 'channapatna-toys',
@@ -357,7 +392,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Genuine Channapatna toys feel smooth and slightly warm rather than sticky or overly plastic. Look for fine concentric turning rings and natural jewel tones.',
     care: 'Wipe clean with a dry or slightly damp cloth. Avoid soaking in water or leaving in scorching direct sunlight, which can dull the natural lac sheen.',
-    artisanNote: 'The craft flourished under Tipu Sultan’s patronage in the late 18th century when Persian lacquering techniques met local Karnataka woodworking.'
+    artisanNote: 'The craft flourished under Tipu Sultan’s patronage in the late 18th century when Persian lacquering techniques met local Karnataka woodworking.',
+    artisanProfile: {
+      community: 'Channapatna Toy Town Woodworkers',
+      experience: '6–28+ years of lathe turning',
+      tools: 'Hand wood lathe, curved iron chisels, lac color sticks, dry kewra leaf',
+      skills: ['Precision Lathe Turning', 'Natural Lac Blending', 'Heat-Friction Coloring', 'Palm-Leaf Buffing'],
+      howCreated: 'Seasoned ivorywood spins on a lathe while chisels carve rounded forms; colored vegetable shellac sticks melt straight onto the warm wood and are buffed glossy with dry leaves.'
+    }
   },
   {
     id: 'bidriware',
@@ -390,7 +432,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Real Bidriware has reassuring weight and a deep chalky-black finish — never glossy painted black. Silver stays bright even when the background darkens.',
     care: 'Dust gently with a dry microfiber cloth. Never scrub with abrasive metal polish or immerse in harsh detergents, which can disturb the oxidized surface.',
-    artisanNote: 'Legend holds that Bidriware arrived in the 14th century during the Bahmani Sultanate and remains impossible to replicate without Bidar’s unique fort soil.'
+    artisanNote: 'Legend holds that Bidriware arrived in the 14th century during the Bahmani Sultanate and remains impossible to replicate without Bidar’s unique fort soil.',
+    artisanProfile: {
+      community: 'Bidar Metalwork & Silver-Inlay Guilds',
+      experience: '12–35+ years in metal chasing',
+      tools: 'Clay-sand casting molds, fine steel chisels, chasing hammer, fort soil bath',
+      skills: ['Alloy Casting', 'Floral Engraving', 'Pure Silver Inlay', 'Soil Patina Oxidation'],
+      howCreated: 'After casting zinc-copper shapes, artisans carve slender channels, hammer pure silver wire flush inside, and boil the vessel in mineral-rich Bidar Fort soil to turn the metal matte black.'
+    }
   },
   {
     id: 'madhubani-painting',
@@ -423,7 +472,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'True hand-painted Madhubani reveals tiny variations in nib pressure and visible paper texture — unlike flat laser prints with identical repeated hatches.',
     care: 'Frame behind UV-protective glass out of harsh direct sunlight and damp walls to keep natural plant and mineral pigments luminous for decades.',
-    artisanNote: 'Mithila women brought their courtyard tradition onto paper during the 1960s, turning domestic storytelling into an internationally celebrated art movement.'
+    artisanNote: 'Mithila women brought their courtyard tradition onto paper during the 1960s, turning domestic storytelling into an internationally celebrated art movement.',
+    artisanProfile: {
+      community: 'Mithila & Jitwarpur Women Folk Artists',
+      experience: '5–40+ years passed mother to daughter',
+      tools: 'Bamboo twigs, nibs, handmade cotton paper, stone mortar pigment bowls',
+      skills: ['Double-Line Inkwork', 'Natural Pigment Grinding', 'Kachni Hatching', 'Sacred Composition'],
+      howCreated: 'Using fine twigs and handmade paper, artists outline folk myths with expressive double borders and fill every corner with turmeric, indigo, soot, and ochre natural colors.'
+    }
   },
   {
     id: 'bankura-terracotta',
@@ -456,7 +512,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Look for a clean hollow interior inside larger horses and crisp hand-attached ornamental collars rather than heavy solid plaster casts.',
     care: 'Keep dry and dust with a soft paintbrush. Avoid dropping on stone floors; terracotta’s earthy patina deepens attractively with age.',
-    artisanNote: 'In Panchmura village near Bishnupur, potter families have shaped both ritual horses and architectural temple tiles for over four centuries.'
+    artisanNote: 'In Panchmura village near Bishnupur, potter families have shaped both ritual horses and architectural temple tiles for over four centuries.',
+    artisanProfile: {
+      community: 'Panchmura Kumbhakar Potter Families',
+      experience: '10–35+ years of wheel & kiln craft',
+      tools: 'Hand-spun potter’s wheel, bamboo ribs, wet slip bowl, wood-fired open kiln',
+      skills: ['Clay Tempering', 'Hollow Wheel-Throwing', 'Component Joining', 'Open-Kiln Firing'],
+      howCreated: 'Separate hollow legs, torso, neck, and tall arched ears are thrown on the wheel, joined delicately with clay slip, ringed with ornamental bands, and baked in slow wood kilns.'
+    }
   },
   {
     id: 'dhokra-brass',
@@ -489,7 +552,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Authentic Dhokra carries charming asymmetry, visible fine coiled lines, and zero mold seam lines because no two pieces share the same cast.',
     care: 'Keep its warm antique patina by wiping gently with a soft dry cloth. Use mild lemon juice only if you prefer a brighter golden shine.',
-    artisanNote: 'The craft takes its name from the nomadic Dhokra Damar metalworkers whose artistry connects central India with Odisha and West Bengal.'
+    artisanNote: 'The craft takes its name from the nomadic Dhokra Damar metalworkers whose artistry connects central India with Odisha and West Bengal.',
+    artisanProfile: {
+      community: 'Bastar & Kondagaon Dhokra Damar Clans',
+      experience: '12–40+ years of lost-wax casting',
+      tools: 'Beeswax press, bamboo spatulas, clay crucible, open charcoal hearth',
+      skills: ['Clay Core Sculpting', 'Wax-Thread Coiling', 'Mold Encasing', 'Molten Brass Pouring'],
+      howCreated: 'Coiled beeswax threads decorate a dried clay core wrapped in silt; molten brass melts out the wax inside an open kiln before artisans crack the mold free for a one-of-a-kind cast.'
+    }
   },
   {
     id: 'muga-silk',
@@ -522,7 +592,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'True Muga has an unmistakable warm amber-gold glow (never flat metallic yellow) and carries the official GI Muga emblem issued in Assam.',
     care: 'Hand wash gently in cool water with mild soap or dry clean. Dry in shade away from harsh afternoon sun and fold loosely in muslin.',
-    artisanNote: 'Known as the “Manchester of the East,” the riverside town of Sualkuchi hums with handlooms in almost every household courtyard.'
+    artisanNote: 'Known as the “Manchester of the East,” the riverside town of Sualkuchi hums with handlooms in almost every household courtyard.',
+    artisanProfile: {
+      community: 'Sualkuchi Silk Weavers & Rearers',
+      experience: '10–38+ years of wild-silk mastery',
+      tools: 'Bamboo fly-shuttle loom, cocoon reeling basin, spindle bobbin winder',
+      skills: ['Som-Tree Sericulture', 'Golden Cocoon Reeling', 'Motif Interlacing', 'Natural Sun Finishing'],
+      howCreated: 'Outdoor silkworms feed on aromatic Som leaves; artisans gently steam and reel natural golden filaments before weaving crisp traditional motifs on household courtyard looms.'
+    }
   },
   {
     id: 'northeast-bamboo',
@@ -555,7 +632,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Inspect the weave tension and rims: handmade bamboo feels light yet springy, with tight cane bindings securing edges cleanly.',
     care: 'Keep in dry, airy spaces. Brush dust off gently with a dry soft brush; if damp, air dry completely in shade so fibers stay taut.',
-    artisanNote: 'Because bamboo matures in 3–5 years and regenerates naturally without replanting, Northeast weaving offers one of India’s most sustainable design traditions.'
+    artisanNote: 'Because bamboo matures in 3–5 years and regenerates naturally without replanting, Northeast weaving offers one of India’s most sustainable design traditions.',
+    artisanProfile: {
+      community: 'Majuli & Tripura Bamboo Craft Collectives',
+      experience: '8–30+ years of cane & bamboo weaving',
+      tools: 'Curved dao knife, strip gauging blade, rim tension awl, hearth smoker',
+      skills: ['Selective Harvesting', 'Precision Splitting', 'Geometric Plaiting', 'Natural Smoking'],
+      howCreated: 'Mature winter bamboo culms are shaved into ribbon-thin strips and tightly interwoven into herringbone, hexagonal, and spiral baskets before gentle hearth smoking protects them.'
+    }
   },
   {
     id: 'meenakari-jewellery',
@@ -588,7 +672,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Genuine Jaipur Meenakari shows crisp metal walls dividing luminous translucent enamel colors — never flat cold-painted resin.',
     care: 'Store individually in soft velvet pouches away from perfumes, hairspray, and water. Wipe gently with a dry lint-free cloth after wearing.',
-    artisanNote: 'Master Meenakar families in Jaipur’s old walled city keep centuries-old furnace firing schedules passed down verbally across generations.'
+    artisanNote: 'Master Meenakar families in Jaipur’s old walled city keep centuries-old furnace firing schedules passed down verbally across generations.',
+    artisanProfile: {
+      community: 'Jaipur Johari Bazaar Meenakars',
+      experience: '12–40+ years of enamel & goldwork',
+      tools: 'Fine engraving burins, quill applicators, mortar & pestle, enamel furnace',
+      skills: ['Metal Engraving', 'Mineral Grinding', 'Multi-Stage Firing', 'Mirror Buffing'],
+      howCreated: 'Goldsmiths carve recessed floral beds, grind colored mineral glass oxides into fine paste, apply hues with delicate quills, and fire each shade sequentially inside glowing mini-furnaces.'
+    }
   },
   {
     id: 'tarakasi-filigree',
@@ -621,7 +712,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Look for crisp open-air geometry, symmetrical curls, and lightweight comfort — authentic Tarakasi feels delicate yet resilient.',
     care: 'Keep sealed in anti-tarnish zip pouches away from humidity. Buff lightly with a soft silver polishing cloth when needed.',
-    artisanNote: 'Over 500 years of silver-filigree mastery earned Cuttack Tarakasi its Geographical Indication tag in 2024.'
+    artisanNote: 'Over 500 years of silver-filigree mastery earned Cuttack Tarakasi its Geographical Indication tag in 2024.',
+    artisanProfile: {
+      community: 'Cuttack Silver Filigree Smiths',
+      experience: '10–35+ years in fine wirework',
+      tools: 'Steel draw-plates, jewelers’ tweezers, micro blow-pipe, polishing brush',
+      skills: ['Hair-Thin Wire Drawing', 'Frame Shaping', 'Spiral Lace Filling', 'Micro-Soldering'],
+      howCreated: 'Pure silver bars are drawn repeatedly until whisper-thin; smiths curl hundreds of lace spirals inside shaped frames and fuse every tiny joint cleanly over a pinpoint flame.'
+    }
   },
   {
     id: 'aranmula-kannadi',
@@ -654,7 +752,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Touch a fingertip lightly to the surface: a true Aranmula metal mirror shows zero gap between your finger and its reflection.',
     care: 'Always handle by the brass frame and wipe gently with a clean dry velvet cloth. Never use glass sprays or abrasive powders.',
-    artisanNote: 'Historically kept as one of Kerala’s eight auspicious Vishu items (Ashtamangalya), the craft became the first product from Kerala to receive a GI tag.'
+    artisanNote: 'Historically kept as one of Kerala’s eight auspicious Vishu items (Ashtamangalya), the craft became the first product from Kerala to receive a GI tag.',
+    artisanProfile: {
+      community: 'Aranmula Vishwakarma Metalworkers',
+      experience: '15–45+ years guarding family alloys',
+      tools: 'Pamba river-clay molds, crucible furnace, velvet & rice-husk ash polishers',
+      skills: ['Secret Alloy Blending', 'Clay Mold Casting', 'Hand Mirror Polishing', 'Brass Frame Casting'],
+      howCreated: 'Hereditary masters melt copper and tin in an exact family ratio inside river-clay molds, then polish the dark metal disc patiently for days with velvet and ash until crystal clear.'
+    }
   },
   {
     id: 'tanjore-painting',
@@ -687,7 +792,14 @@ window.HANDIVA_CRAFTS = [
     ],
     authenticity: 'Inspect the gold surfaces at a gentle angle: real Thanjavur gold foil emits a warm soft glow across raised contours rather than flat plastic shine.',
     care: 'Keep framed behind glass out of direct afternoon sun and moisture. Dust the wooden frame softly with a dry microfiber cloth.',
-    artisanNote: 'Many master workshops along Thanjavur’s historic streets trace their artistic lineage back to the grand Chola and Nayaka temple murals.'
+    artisanNote: 'Many master workshops along Thanjavur’s historic streets trace their artistic lineage back to the grand Chola and Nayaka temple murals.',
+    artisanProfile: {
+      community: 'Thanjavur Classical Painters & Gilders',
+      experience: '10–38+ years of gold-foil iconography',
+      tools: 'Jackfruit wood planks, chalk gesso cone, 22k gold leaf pad, fine sable brushes',
+      skills: ['Gesso Relief Sculpting', '22k Gold-Foil Gilding', 'Gem Inlaying', 'Mineral Shading'],
+      howCreated: 'Artisans mount cotton on seasoned wood, build raised arches from limestone chalk paste, press luminous 22k gold leaf over Jaipur stones, and finish drapery with jewel-toned pigments.'
+    }
   }
 ];
 

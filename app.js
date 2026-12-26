@@ -575,8 +575,38 @@
     }
   }
 
+  // ---------- Local Artisans Spotlight (Prompt 13) ----------
+  function renderArtisanSpotlights() {
+    const grid = document.getElementById('artisanSpotlightGrid');
+    if (!grid) return;
+    const spotlightIds = ['banarasi-silk', 'jaipur-blue-pottery', 'aranmula-kannadi', 'madhubani-painting'];
+    const items = spotlightIds.map((id) => getCraftById(id)).filter((c) => c && c.artisanProfile);
+
+    grid.innerHTML = items.map((craft) => {
+      const a = craft.artisanProfile;
+      return `
+        <article class="artisan-card" data-open-craft="${escapeHtml(craft.id)}" data-open-craft-tab="process" tabindex="0" role="button" aria-label="Explore ${escapeHtml(a.community)}">
+          <div class="artisan-card__top">
+            <span class="artisan-card__thumb" style="background: ${escapeHtml(craft.fallbackGradient)};">
+              <img src="${escapeHtml(craft.image)}" alt="${escapeHtml(craft.name)}" loading="lazy" onerror="this.style.opacity='0'" />
+            </span>
+            <div>
+              <h3 class="artisan-card__title">${escapeHtml(a.community)}</h3>
+              <p class="artisan-card__meta">${escapeHtml(craft.cluster)}, ${escapeHtml(craft.state)}</p>
+            </div>
+          </div>
+          <p class="artisan-card__desc">${escapeHtml(a.howCreated)}</p>
+          <div class="artisan-skill-row">
+            ${(a.skills || []).map((sk) => `<span class="skill-pill">${escapeHtml(sk)}</span>`).join('')}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
   function renderRegions() {
     renderStateChips();
+    renderArtisanSpotlights();
 
     const region = regions.find((r) => r.id === state.activeRegion) || regions[0];
     if (!region) return;
@@ -881,7 +911,21 @@
         </div>
       `;
     } else if (state.detailTab === 'process') {
+      const a = craft.artisanProfile;
       panelHtml = `
+        ${a ? `
+        <div class="artisan-detail-card">
+          <span class="fact-box__label">Local Artisans</span>
+          <h3 class="artisan-detail-card__title">${escapeHtml(a.community)}</h3>
+          <p class="artisan-detail-card__exp">${escapeHtml(a.experience)}</p>
+          <p class="artisan-detail-card__text">${escapeHtml(a.howCreated)}</p>
+          <span class="fact-box__label" style="margin-bottom: 6px;">Core Skills</span>
+          <div class="artisan-skill-row">
+            ${(a.skills || []).map((sk) => `<span class="skill-pill">${escapeHtml(sk)}</span>`).join('')}
+          </div>
+          <p class="artisan-detail-card__tools"><strong>Traditional Tools:</strong> ${escapeHtml(a.tools)}</p>
+        </div>` : ''}
+        <span class="fact-box__label" style="margin-bottom: 8px; display: block;">How They Create It — Step by Step</span>
         <ol class="process-list">
           ${(craft.process || []).map((step, idx) => `
             <li class="process-step">
@@ -955,8 +999,8 @@
         </div>
 
         <div class="detail-tabs" role="tablist" aria-label="Craft information">
-          <button type="button" class="detail-tab ${state.detailTab === 'story' ? 'is-active' : ''}" data-detail-tab="story" role="tab" aria-selected="${state.detailTab === 'story'}">Story</button>
-          <button type="button" class="detail-tab ${state.detailTab === 'process' ? 'is-active' : ''}" data-detail-tab="process" role="tab" aria-selected="${state.detailTab === 'process'}">Process</button>
+          <button type="button" class="detail-tab ${state.detailTab === 'story' ? 'is-active' : ''}" data-detail-tab="story" role="tab" aria-selected="${state.detailTab === 'story'}">Heritage</button>
+          <button type="button" class="detail-tab ${state.detailTab === 'process' ? 'is-active' : ''}" data-detail-tab="process" role="tab" aria-selected="${state.detailTab === 'process'}">Artisans</button>
           <button type="button" class="detail-tab ${state.detailTab === 'care' ? 'is-active' : ''}" data-detail-tab="care" role="tab" aria-selected="${state.detailTab === 'care'}">Care</button>
         </div>
 
@@ -974,10 +1018,10 @@
     document.body.style.overflow = 'hidden';
   }
 
-  function openCraft(id) {
+  function openCraft(id, initialTab = 'story') {
     if (!getCraftById(id)) return;
     state.openCraftId = id;
-    state.detailTab = 'story';
+    state.detailTab = initialTab;
     renderDetailSheet();
     const sheet = document.getElementById('detailSheet');
     if (sheet) sheet.scrollTop = 0;
@@ -1508,10 +1552,11 @@
         return;
       }
 
-      // Open craft card / hero / next craft
+      // Open craft card / hero / next craft / artisan spotlight
       const openEl = target.closest('[data-open-craft]');
       if (openEl) {
-        openCraft(openEl.getAttribute('data-open-craft'));
+        const preferredTab = openEl.getAttribute('data-open-craft-tab') || 'story';
+        openCraft(openEl.getAttribute('data-open-craft'), preferredTab);
       }
     });
 
