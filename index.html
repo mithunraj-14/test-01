@@ -194,12 +194,12 @@
 
         <!-- Desktop Navigation -->
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <button type="button" class="nav-link is-active" data-tab="explore">Home</button>
-          <button type="button" class="nav-link" data-tab="regions">Regions</button>
+          <button type="button" class="nav-link is-active" data-tab="home">Home</button>
+          <button type="button" class="nav-link" data-tab="explore">Explore</button>
           <button type="button" class="nav-link" data-tab="saved">
             Saved <span class="count-pill" id="desktopSavedCount" hidden>0</span>
           </button>
-          <button type="button" class="nav-link" data-tab="guide">Craft Guide</button>
+          <button type="button" class="nav-link" data-tab="profile">Profile</button>
         </nav>
 
         <div class="top-bar__actions">
@@ -218,8 +218,8 @@
 
     <!-- Main Content -->
     <main class="main-content" id="mainContent">
-      <!-- HOME / EXPLORE VIEW (Prompt 4) -->
-      <section class="view is-active" id="view-explore" aria-label="Home — discover handicrafts">
+      <!-- HOME VIEW (Prompt 4) -->
+      <section class="view is-active" id="view-home" aria-label="Home — discover handicrafts">
         <div class="intro-row">
           <div>
             <p class="eyebrow" id="homeGreeting">Handiva Home · Living Heritage</p>
@@ -303,14 +303,14 @@
         </div>
       </section>
 
-      <!-- REGIONS VIEW -->
-      <section class="view" id="view-regions" aria-label="Explore by region">
+      <!-- EXPLORE VIEW (Regional Atlas & Clusters) -->
+      <section class="view" id="view-explore" aria-label="Explore handicrafts by region">
         <div class="intro-row">
           <div>
             <p class="eyebrow">Atlas of India</p>
             <h1 class="page-title">Explore by region</h1>
           </div>
-          <p class="intro-copy">Tap a region to discover local materials, master clusters, and signature crafts.</p>
+          <p class="intro-copy">Tap a region on the map to discover local materials, master clusters, and signature crafts.</p>
         </div>
 
         <div class="regions-layout">
@@ -395,14 +395,53 @@
         </div>
       </section>
 
-      <!-- GUIDE VIEW -->
-      <section class="view" id="view-guide" aria-label="Craft guide and preferences">
+      <!-- PROFILE VIEW (Prompt 5) -->
+      <section class="view" id="view-profile" aria-label="Profile and craft guide">
         <div class="intro-row">
           <div>
-            <p class="eyebrow">Field Notes</p>
-            <h1 class="page-title">Handicraft guide</h1>
+            <p class="eyebrow">Your Account</p>
+            <h1 class="page-title">Profile & settings</h1>
           </div>
-          <p class="intro-copy">Quick reference for understanding GI tags, traditional techniques, and caring for handmade work.</p>
+          <p class="intro-copy">Manage your Handiva account, appearance preferences, and handy craft field notes.</p>
+        </div>
+
+        <article class="profile-hero-card">
+          <div class="profile-avatar" id="profileAvatar" aria-hidden="true">G</div>
+          <div class="profile-meta">
+            <h2 class="profile-name" id="profileName">Guest Explorer</h2>
+            <p class="profile-email" id="accountStatusText">Browsing as Guest — sign in to save your profile locally.</p>
+          </div>
+          <div class="profile-actions">
+            <button type="button" class="btn btn--primary" id="accountActionBtn">Login / Sign Up</button>
+          </div>
+        </article>
+
+        <div class="profile-stats">
+          <div class="stat-tile">
+            <span class="stat-tile__value" id="profileSavedCount">0</span>
+            <span class="stat-tile__label">Saved Crafts</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__value" id="profileRegionsCount">0</span>
+            <span class="stat-tile__label">Regions</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile__value" id="profileGiCount">0</span>
+            <span class="stat-tile__label">GI Saved</span>
+          </div>
+        </div>
+
+        <article class="guide-card preferences-card">
+          <div>
+            <h3 class="preferences-card__title">Appearance</h3>
+            <p class="preferences-card__desc">Switch between warm ivory daylight mode and smoked walnut dark mode.</p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="guideThemeBtn">Toggle Theme</button>
+        </article>
+
+        <div class="section-head" style="margin-top: 28px;">
+          <h2 class="section-title">Craft guide & GI notes</h2>
+          <span class="result-count">Field notes</span>
         </div>
 
         <div class="guide-grid">
@@ -424,41 +463,24 @@
           <span class="result-count">6 key terms</span>
         </div>
         <div class="glossary-grid" id="glossaryGrid"></div>
-
-        <article class="guide-card preferences-card">
-          <div>
-            <h3 class="preferences-card__title">Account</h3>
-            <p class="preferences-card__desc" id="accountStatusText">Browsing as Guest</p>
-          </div>
-          <button type="button" class="btn btn--secondary" id="accountActionBtn">Login / Sign Up</button>
-        </article>
-
-        <article class="guide-card preferences-card">
-          <div>
-            <h3 class="preferences-card__title">Appearance</h3>
-            <p class="preferences-card__desc">Switch between warm ivory daylight mode and smoked walnut dark mode.</p>
-          </div>
-          <button type="button" class="btn btn--secondary" id="guideThemeBtn">Toggle Theme</button>
-        </article>
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- Mobile Bottom Navigation (Prompt 5) -->
     <nav class="bottom-nav" aria-label="Mobile navigation">
-      <button type="button" class="bottom-nav__item is-active" data-tab="explore" aria-current="page">
+      <button type="button" class="bottom-nav__item is-active" data-tab="home" aria-current="page">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 10.5 12 3l9 7.5"/>
           <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
         </svg>
         <span>Home</span>
       </button>
-      <button type="button" class="bottom-nav__item" data-tab="regions">
+      <button type="button" class="bottom-nav__item" data-tab="explore">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
-          <line x1="9" y1="3" x2="9" y2="18"/>
-          <line x1="15" y1="6" x2="15" y2="21"/>
+          <circle cx="12" cy="12" r="9"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
         </svg>
-        <span>Regions</span>
+        <span>Explore</span>
       </button>
       <button type="button" class="bottom-nav__item" data-tab="saved">
         <span class="bottom-nav__icon-wrap">
@@ -469,12 +491,12 @@
         </span>
         <span>Saved</span>
       </button>
-      <button type="button" class="bottom-nav__item" data-tab="guide">
+      <button type="button" class="bottom-nav__item" data-tab="profile">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
         </svg>
-        <span>Guide</span>
+        <span>Profile</span>
       </button>
     </nav>
   </div>

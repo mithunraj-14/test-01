@@ -18,7 +18,7 @@
   const guide = window.HANDIVA_GUIDE || { giFacts: [], glossary: [], careTips: [] };
 
   const state = {
-    activeTab: 'explore',
+    activeTab: 'home',
     category: 'all',
     search: '',
     giOnly: false,
@@ -96,6 +96,8 @@
   function updateAccountUI() {
     const statusText = document.getElementById('accountStatusText');
     const actionBtn = document.getElementById('accountActionBtn');
+    const profileName = document.getElementById('profileName');
+    const profileAvatar = document.getElementById('profileAvatar');
     const homeGreeting = document.getElementById('homeGreeting');
 
     if (homeGreeting) {
@@ -104,15 +106,31 @@
         : 'Handiva Home · Living Heritage';
     }
 
+    if (profileName) {
+      profileName.textContent = state.user && state.user.name
+        ? state.user.name
+        : 'Guest Explorer';
+    }
+
+    if (profileAvatar) {
+      const initial = state.user && state.user.name
+        ? state.user.name.trim().charAt(0).toUpperCase()
+        : 'G';
+      profileAvatar.textContent = initial;
+    }
+
     if (!statusText || !actionBtn) return;
 
     if (state.user) {
-      const label = state.user.name ? `${state.user.name} (${state.user.email})` : state.user.email;
-      statusText.textContent = `Signed in as ${label}`;
+      statusText.textContent = state.user.email;
       actionBtn.textContent = 'Log Out';
+      actionBtn.classList.remove('btn--primary');
+      actionBtn.classList.add('btn--secondary');
     } else {
       statusText.textContent = 'Browsing as Guest — sign in to save your profile locally.';
       actionBtn.textContent = 'Login / Sign Up';
+      actionBtn.classList.remove('btn--secondary');
+      actionBtn.classList.add('btn--primary');
     }
   }
 
@@ -487,15 +505,22 @@
 
     if (!statsEl || !gridEl || !emptyEl) return;
 
+    const uniqueRegions = new Set(savedCrafts.map((c) => c.region)).size;
+    const giCount = savedCrafts.filter((c) => c.giTag).length;
+
+    const pSaved = document.getElementById('profileSavedCount');
+    const pRegions = document.getElementById('profileRegionsCount');
+    const pGi = document.getElementById('profileGiCount');
+    if (pSaved) pSaved.textContent = String(count);
+    if (pRegions) pRegions.textContent = String(uniqueRegions);
+    if (pGi) pGi.textContent = String(giCount);
+
     if (count === 0) {
       statsEl.hidden = true;
       gridEl.innerHTML = '';
       emptyEl.hidden = false;
       return;
     }
-
-    const uniqueRegions = new Set(savedCrafts.map((c) => c.region)).size;
-    const giCount = savedCrafts.filter((c) => c.giTag).length;
 
     statsEl.hidden = false;
     statsEl.innerHTML = `
@@ -717,16 +742,18 @@
 
   // ---------- Tab Navigation ----------
   function switchTab(tab, updateHash = true) {
-    const validTabs = ['explore', 'regions', 'saved', 'guide'];
-    if (!validTabs.includes(tab)) tab = 'explore';
-    state.activeTab = tab;
+    const aliasMap = { regions: 'explore', guide: 'profile' };
+    const normalized = aliasMap[tab] || tab;
+    const validTabs = ['home', 'explore', 'saved', 'profile'];
+    const target = validTabs.includes(normalized) ? normalized : 'home';
+    state.activeTab = target;
 
     document.querySelectorAll('.view').forEach((v) => {
-      v.classList.toggle('is-active', v.id === `view-${tab}`);
+      v.classList.toggle('is-active', v.id === `view-${target}`);
     });
 
     document.querySelectorAll('[data-tab]').forEach((btn) => {
-      const isActive = btn.getAttribute('data-tab') === tab;
+      const isActive = btn.getAttribute('data-tab') === target;
       btn.classList.toggle('is-active', isActive);
       if (btn.classList.contains('bottom-nav__item')) {
         if (isActive) btn.setAttribute('aria-current', 'page');
@@ -734,8 +761,8 @@
       }
     });
 
-    if (updateHash && location.hash !== `#${tab}`) {
-      history.replaceState(null, '', `#${tab}`);
+    if (updateHash && location.hash !== `#${target}`) {
+      history.replaceState(null, '', `#${target}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -778,7 +805,7 @@
     }
   }
 
-  function dismissWelcome(targetTab = 'explore', updateHash = true) {
+  function dismissWelcome(targetTab = 'home', updateHash = true) {
     const screen = document.getElementById('welcomeScreen');
     if (screen) {
       state.welcomeVisible = false;
@@ -905,7 +932,7 @@
       setAuthMessage('Account created! Entering Handiva…', true);
       showToast(`Welcome, ${newUser.name}`);
       if (passwordInput) passwordInput.value = '';
-      setTimeout(() => dismissWelcome('explore'), 450);
+      setTimeout(() => dismissWelcome('home'), 450);
       return;
     }
 
@@ -924,7 +951,7 @@
     setAuthMessage('Login successful! Entering Handiva…', true);
     showToast(`Welcome back, ${matched.name}`);
     if (passwordInput) passwordInput.value = '';
-    setTimeout(() => dismissWelcome('explore'), 400);
+    setTimeout(() => dismissWelcome('home'), 400);
   }
 
   // ---------- Event Wiring ----------
@@ -933,7 +960,7 @@
     const getStartedBtn = document.getElementById('getStartedBtn');
     if (getStartedBtn) {
       getStartedBtn.addEventListener('click', () => {
-        if (state.user) dismissWelcome('explore');
+        if (state.user) dismissWelcome('home');
         else showAuth('login');
       });
     }
@@ -973,7 +1000,7 @@
     if (authGuestBtn) {
       authGuestBtn.addEventListener('click', () => {
         showToast('Continuing as Guest');
-        dismissWelcome('explore');
+        dismissWelcome('home');
       });
     }
 
@@ -1175,7 +1202,7 @@
     const initialHash = location.hash.replace('#', '');
     if (initialHash === 'login' || initialHash === 'signup') {
       showAuth(initialHash, false);
-    } else if (['explore', 'regions', 'saved', 'guide'].includes(initialHash)) {
+    } else if (['home', 'explore', 'regions', 'saved', 'profile', 'guide'].includes(initialHash)) {
       dismissWelcome(initialHash, false);
     } else {
       showWelcome(false);
