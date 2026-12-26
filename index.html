@@ -541,8 +541,20 @@
         <article class="profile-hero-card">
           <div class="profile-avatar" id="profileAvatar" aria-hidden="true">G</div>
           <div class="profile-meta">
-            <h2 class="profile-name" id="profileName">Guest Explorer</h2>
-            <p class="profile-email" id="accountStatusText">Browsing as Guest — sign in to save your profile locally.</p>
+            <div class="profile-name-row">
+              <h2 class="profile-name" id="profileName">Guest Explorer</h2>
+              <span class="badge badge--soft" id="profileRoleBadge">Guest</span>
+            </div>
+            <dl class="profile-details">
+              <div class="profile-detail-item">
+                <dt>Username</dt>
+                <dd id="profileUsername">@guest</dd>
+              </div>
+              <div class="profile-detail-item">
+                <dt>Email</dt>
+                <dd id="accountStatusText">Not signed in</dd>
+              </div>
+            </dl>
           </div>
           <div class="profile-actions">
             <button type="button" class="btn btn--primary" id="accountActionBtn">Login / Sign Up</button>
@@ -552,7 +564,7 @@
         <div class="profile-stats">
           <div class="stat-tile">
             <span class="stat-tile__value" id="profileSavedCount">0</span>
-            <span class="stat-tile__label">Saved Crafts</span>
+            <span class="stat-tile__label">Saved Items</span>
           </div>
           <div class="stat-tile">
             <span class="stat-tile__value" id="profileRegionsCount">0</span>
@@ -563,6 +575,18 @@
             <span class="stat-tile__label">GI Saved</span>
           </div>
         </div>
+
+        <!-- Saved Items Preview on Profile (Prompt 18) -->
+        <article class="guide-card profile-saved-card" id="profileSavedCard">
+          <div class="section-head" style="margin: 0 0 12px;">
+            <div>
+              <h3 class="preferences-card__title">Saved items</h3>
+              <p class="preferences-card__desc" id="profileSavedSubtitle">Your favourite handicrafts</p>
+            </div>
+            <button type="button" class="text-link-btn" id="profileViewAllSavedBtn">View all →</button>
+          </div>
+          <div class="profile-saved-list" id="profileSavedPreview"></div>
+        </article>
 
         <article class="guide-card preferences-card">
           <div>

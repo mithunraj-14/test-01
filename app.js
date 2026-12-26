@@ -105,6 +105,8 @@
     const statusText = document.getElementById('accountStatusText');
     const actionBtn = document.getElementById('accountActionBtn');
     const profileName = document.getElementById('profileName');
+    const profileUsername = document.getElementById('profileUsername');
+    const profileRoleBadge = document.getElementById('profileRoleBadge');
     const profileAvatar = document.getElementById('profileAvatar');
     const homeGreeting = document.getElementById('homeGreeting');
 
@@ -120,6 +122,20 @@
         : 'Guest Explorer';
     }
 
+    if (profileUsername) {
+      if (state.user && state.user.name) {
+        const handle = state.user.name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 18) || 'explorer';
+        profileUsername.textContent = `@${handle}`;
+      } else {
+        profileUsername.textContent = '@guest';
+      }
+    }
+
+    if (profileRoleBadge) {
+      profileRoleBadge.textContent = state.user ? 'Member' : 'Guest';
+      profileRoleBadge.className = state.user ? 'badge badge--primary' : 'badge badge--soft';
+    }
+
     if (profileAvatar) {
       const initial = state.user && state.user.name
         ? state.user.name.trim().charAt(0).toUpperCase()
@@ -131,11 +147,11 @@
 
     if (state.user) {
       statusText.textContent = state.user.email;
-      actionBtn.textContent = 'Log Out';
+      actionBtn.textContent = 'Logout';
       actionBtn.classList.remove('btn--primary');
       actionBtn.classList.add('btn--secondary');
     } else {
-      statusText.textContent = 'Browsing as Guest — sign in to save your profile locally.';
+      statusText.textContent = 'Not signed in';
       actionBtn.textContent = 'Login / Sign Up';
       actionBtn.classList.remove('btn--secondary');
       actionBtn.classList.add('btn--primary');
@@ -826,6 +842,40 @@
     if (pSaved) pSaved.textContent = String(count);
     if (pRegions) pRegions.textContent = String(uniqueRegions);
     if (pGi) pGi.textContent = String(giCount);
+
+    // Sync Profile saved items preview (Prompt 18)
+    const pPreview = document.getElementById('profileSavedPreview');
+    const pSub = document.getElementById('profileSavedSubtitle');
+    if (pSub) {
+      pSub.textContent = count === 0
+        ? 'No handicrafts saved yet'
+        : `Showing ${Math.min(count, 4)} of ${count} saved ${count === 1 ? 'item' : 'items'}`;
+    }
+    if (pPreview) {
+      if (count === 0) {
+        pPreview.innerHTML = `<p class="profile-saved-empty">Tap the heart icon on any handicraft to see your favourites right here.</p>`;
+      } else {
+        pPreview.innerHTML = savedCrafts.slice(0, 4).map((craft) => `
+          <div class="profile-saved-item" data-open-craft="${escapeHtml(craft.id)}" tabindex="0" role="button" aria-label="Open saved craft ${escapeHtml(craft.name)}">
+            <span class="profile-saved-item__thumb" style="background: ${escapeHtml(craft.fallbackGradient)};">
+              <img src="${escapeHtml(craft.image)}" alt="${escapeHtml(craft.name)}" loading="lazy" onerror="this.style.opacity='0'" />
+            </span>
+            <span class="profile-saved-item__body">
+              <span class="profile-saved-item__name">${escapeHtml(craft.name)}</span>
+              <span class="profile-saved-item__meta">${escapeHtml(craft.state)} · ${escapeHtml(craft.categoryLabel)}</span>
+            </span>
+            <button
+              type="button"
+              class="save-btn is-saved"
+              style="position: static; flex: 0 0 34px; width: 34px; height: 34px; box-shadow: none;"
+              data-toggle-save="${escapeHtml(craft.id)}"
+              aria-label="Remove ${escapeHtml(craft.name)}"
+              aria-pressed="true"
+            >${ICON_HEART}</button>
+          </div>
+        `).join('');
+      }
+    }
 
     if (count === 0) {
       state.savedFilter = 'all';
@@ -1531,6 +1581,11 @@
     const browseStatesFromSaved = document.getElementById('browseStatesFromSavedBtn');
     if (browseStatesFromSaved) {
       browseStatesFromSaved.addEventListener('click', () => switchTab('states'));
+    }
+
+    const profileViewAllSavedBtn = document.getElementById('profileViewAllSavedBtn');
+    if (profileViewAllSavedBtn) {
+      profileViewAllSavedBtn.addEventListener('click', () => switchTab('saved'));
     }
 
     // See all popular crafts smooth scroll
