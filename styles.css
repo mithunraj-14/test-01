@@ -926,6 +926,65 @@ img {
   opacity: 1;
 }
 
+/* Quick Search Suggestions & Status (Prompt 10) */
+.search-meta {
+  margin: -10px 0 18px;
+}
+
+.quick-search-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.quick-search-row::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-search__label {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+  padding-right: 2px;
+}
+
+.quick-chip {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.16s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.search-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  margin-top: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 /* Featured Hero Card */
 .hero-card {
   position: relative;

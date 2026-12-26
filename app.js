@@ -225,24 +225,47 @@
     return featured[dayIndex];
   }
 
+  function craftMatchesQuery(craft, rawQuery) {
+    const q = (rawQuery || '').trim().toLowerCase();
+    if (!q) return true;
+    const linkedProducts = featuredProducts
+      .filter((p) => p.craftId === craft.id)
+      .map((p) => `${p.name} ${p.artisan} ${p.tag}`);
+
+    const haystack = [
+      craft.name,
+      craft.subtitle,
+      craft.category,
+      craft.categoryLabel,
+      craft.regionLabel,
+      craft.state,
+      craft.cluster,
+      craft.materials,
+      ...(craft.motifs || []),
+      ...linkedProducts
+    ].join(' ').toLowerCase();
+    return haystack.includes(q);
+  }
+
   function getFilteredCrafts() {
-    const q = state.search.trim().toLowerCase();
     return crafts.filter((craft) => {
       if (state.category !== 'all' && craft.category !== state.category) return false;
       if (state.giOnly && !craft.giTag) return false;
-      if (!q) return true;
-      const haystack = [
-        craft.name,
-        craft.subtitle,
-        craft.categoryLabel,
-        craft.regionLabel,
-        craft.state,
-        craft.cluster,
-        craft.materials,
-        ...(craft.motifs || [])
-      ].join(' ').toLowerCase();
-      return haystack.includes(q);
+      return craftMatchesQuery(craft, state.search);
     });
+  }
+
+  function syncSearchInputs(value) {
+    state.search = value;
+    const homeInput = document.getElementById('searchInput');
+    const homeClear = document.getElementById('clearSearchBtn');
+    const exploreInput = document.getElementById('exploreSearchInput');
+    const exploreClear = document.getElementById('clearExploreSearchBtn');
+
+    if (homeInput && homeInput.value !== value) homeInput.value = value;
+    if (homeClear) homeClear.hidden = !value.length;
+    if (exploreInput && exploreInput.value !== value) exploreInput.value = value;
+    if (exploreClear) exploreClear.hidden = !value.length;
   }
 
   // ---------- Card Template ----------
@@ -475,6 +498,24 @@
     const grid = document.getElementById('craftGrid');
     const empty = document.getElementById('exploreEmpty');
     const count = document.getElementById('resultCount');
+    const statusBar = document.getElementById('searchStatusBar');
+    const statusText = document.getElementById('searchStatusText');
+
+    if (statusBar && statusText) {
+      if (isFiltering) {
+        const parts = [];
+        if (state.search.trim()) parts.push(`“${state.search.trim()}”`);
+        if (state.category !== 'all') {
+          const catObj = categories.find((c) => c.id === state.category);
+          if (catObj) parts.push(catObj.label);
+        }
+        if (state.giOnly) parts.push('GI Tagged');
+        statusText.textContent = `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'} for ${parts.join(' · ')}`;
+        statusBar.hidden = false;
+      } else {
+        statusBar.hidden = true;
+      }
+    }
 
     if (count) {
       count.textContent = `${filtered.length} ${filtered.length === 1 ? 'craft' : 'crafts'}`;
@@ -559,14 +600,26 @@
       `).join('');
     }
 
-    // Region or State summary
+    // Region or State summary & search filter (Prompt 10)
     const summaryEl = document.getElementById('regionSummary');
-    const filteredCrafts = usingState
+    const hasSearch = Boolean(state.search.trim());
+    let filteredCrafts = usingState
       ? crafts.filter((c) => c.state === state.activeState)
       : crafts.filter((c) => c.region === region.id);
 
+    if (hasSearch) {
+      filteredCrafts = crafts.filter((c) => craftMatchesQuery(c, state.search));
+    }
+
     if (summaryEl) {
-      if (usingState) {
+      if (hasSearch) {
+        summaryEl.innerHTML = `
+          <p class="eyebrow">Search Results</p>
+          <h2 class="region-summary__title">“${escapeHtml(state.search.trim())}”</h2>
+          <p class="region-summary__states">${filteredCrafts.length} ${filteredCrafts.length === 1 ? 'matching handicraft' : 'matching handicrafts'}</p>
+          <p class="region-summary__desc">Filtered by product name, state, or category across all Indian regions.</p>
+        `;
+      } else if (usingState) {
         const clusters = [...new Set(filteredCrafts.map((c) => c.cluster))].join(' · ');
         const regName = filteredCrafts[0] ? filteredCrafts[0].regionLabel : 'India';
         summaryEl.innerHTML = `
@@ -1164,23 +1217,58 @@
       });
     }
 
-    // Search input
+    // Search inputs (Home + Explore synced — Prompt 10)
     const searchInput = document.getElementById('searchInput');
     const clearBtn = document.getElementById('clearSearchBtn');
-    if (searchInput && clearBtn) {
-      searchInput.addEventListener('input', () => {
-        state.search = searchInput.value;
-        clearBtn.hidden = !state.search.length;
-        renderExplore();
-      });
+    const exploreSearchInput = document.getElementById('exploreSearchInput');
+    const clearExploreBtn = document.getElementById('clearExploreSearchBtn');
+    const clearStatusBtn = document.getElementById('clearSearchStatusBtn');
+
+    function handleSearchChange(val) {
+      syncSearchInputs(val);
+      renderExplore();
+      renderRegions();
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => handleSearchChange(searchInput.value));
+    }
+    if (clearBtn) {
       clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.search = '';
-        clearBtn.hidden = true;
-        searchInput.focus();
-        renderExplore();
+        handleSearchChange('');
+        if (searchInput) searchInput.focus();
       });
     }
+    if (exploreSearchInput) {
+      exploreSearchInput.addEventListener('input', () => handleSearchChange(exploreSearchInput.value));
+    }
+    if (clearExploreBtn) {
+      clearExploreBtn.addEventListener('click', () => {
+        handleSearchChange('');
+        if (exploreSearchInput) exploreSearchInput.focus();
+      });
+    }
+    if (clearStatusBtn) {
+      clearStatusBtn.addEventListener('click', () => {
+        state.category = 'all';
+        state.giOnly = false;
+        if (giBtn) {
+          giBtn.classList.remove('is-active');
+          giBtn.setAttribute('aria-pressed', 'false');
+        }
+        handleSearchChange('');
+      });
+    }
+
+    // Quick search chips
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element)) return;
+      const chip = e.target.closest('[data-quick-search]');
+      if (!chip) return;
+      handleSearchChange(chip.getAttribute('data-quick-search'));
+      const targetEl = document.getElementById('allCraftsHead');
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     // GI-only filter
     const giBtn = document.getElementById('giOnlyBtn');
@@ -1197,16 +1285,13 @@
     const resetBtn = document.getElementById('resetFiltersBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state.search = '';
         state.category = 'all';
         state.giOnly = false;
-        if (searchInput) searchInput.value = '';
-        if (clearBtn) clearBtn.hidden = true;
         if (giBtn) {
           giBtn.classList.remove('is-active');
           giBtn.setAttribute('aria-pressed', 'false');
         }
-        renderExplore();
+        handleSearchChange('');
       });
     }
 
@@ -1260,10 +1345,12 @@
       if (stateEl) {
         const chosen = stateEl.getAttribute('data-select-state');
         state.activeState = chosen;
+        syncSearchInputs('');
         if (chosen !== 'all') {
           const match = crafts.find((c) => c.state === chosen);
           if (match) state.activeRegion = match.region;
         }
+        renderExplore();
         renderRegions();
         return;
       }
@@ -1272,7 +1359,9 @@
       const regionEl = target.closest('[data-select-region], .map-zone[data-region]');
       if (regionEl) {
         state.activeState = 'all';
+        syncSearchInputs('');
         state.activeRegion = regionEl.getAttribute('data-select-region') || regionEl.getAttribute('data-region');
+        renderExplore();
         renderRegions();
         return;
       }
