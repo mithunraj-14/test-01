@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Jaipur Meenakari Enamel Jewellery illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E1722"/>
+      <stop offset="55%" stop-color="#7B2832"/>
+      <stop offset="100%" stop-color="#1E4D57"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#F6D48B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F6D48B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6DA93"/>
+      <stop offset="50%" stop-color="#CFA042"/>
+      <stop offset="100%" stop-color="#9A6D1D"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="285" r="250" fill="url(#glow)"/>
+  <circle cx="300" cy="300" r="245" fill="none" stroke="#F6DA93" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <!-- Necklace arc -->
+  <path d="M135 120 Q300 320 465 120" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M148 134 Q300 302 452 134" fill="none" stroke="#E9C676" stroke-width="2" stroke-dasharray="4 6" opacity="0.8"/>
+  <!-- Side pearls -->
+  <circle cx="204" cy="184" r="9" fill="#FAF4E8"/>
+  <circle cx="396" cy="184" r="9" fill="#FAF4E8"/>
+  <circle cx="242" cy="218" r="10" fill="#1F7A70" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="358" cy="218" r="10" fill="#1F7A70" stroke="url(#gold)" stroke-width="3"/>
+  <!-- Main Meenakari pendant -->
+  <circle cx="300" cy="322" r="106" fill="url(#gold)"/>
+  <circle cx="300" cy="322" r="93" fill="#174E55"/>
+  <!-- Floral petals in ruby & emerald enamel -->
+  <g transform="translate(300 322)">
+    <g fill="#B9333F" stroke="#F4D284" stroke-width="3">
+      <ellipse cx="0" cy="-50" rx="18" ry="30"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-50" rx="18" ry="30" transform="rotate(315)"/>
+    </g>
+    <circle r="32" fill="#207B68" stroke="#F4D284" stroke-width="4"/>
+    <circle r="16" fill="#FAF3E2" stroke="#B9333F" stroke-width="3"/>
+    <circle r="6" fill="#CFA042"/>
+  </g>
+  <!-- Hanging pearl drops -->
+  <g stroke="url(#gold)" stroke-width="3">
+    <line x1="252" y1="416" x2="240" y2="454"/>
+    <line x1="300" y1="428" x2="300" y2="478"/>
+    <line x1="348" y1="416" x2="360" y2="454"/>
+  </g>
+  <ellipse cx="238" cy="466" rx="11" ry="15" fill="#FAF4E8"/>
+  <ellipse cx="300" cy="494" rx="14" ry="20" fill="#FAF4E8"/>
+  <ellipse cx="362" cy="466" rx="11" ry="15" fill="#FAF4E8"/>
+  <!-- Top bail -->
+  <circle cx="300" cy="212" r="18" fill="url(#gold)"/>
+  <circle cx="300" cy="212" r="9" fill="#B9333F"/>
+</svg>

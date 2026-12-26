@@ -321,15 +321,25 @@
   function renderCategoryPills() {
     const container = document.getElementById('categoryPills');
     if (!container) return;
-    container.innerHTML = categories.map((cat) => `
-      <button
-        type="button"
-        class="pill ${state.category === cat.id ? 'is-active' : ''}"
-        role="tab"
-        aria-selected="${state.category === cat.id}"
-        data-category="${escapeHtml(cat.id)}"
-      >${cat.icon ? '<span class="pill__icon" aria-hidden="true">' + escapeHtml(cat.icon) + '</span>' : ''}<span>${escapeHtml(cat.label)}</span></button>
-    `).join('');
+    container.innerHTML = categories.map((cat) => {
+      const count = cat.id === 'all'
+        ? crafts.length
+        : crafts.filter((c) => c.category === cat.id).length;
+      const isActive = state.category === cat.id;
+      return `
+        <button
+          type="button"
+          class="category-card ${isActive ? 'is-active' : ''}"
+          role="tab"
+          aria-selected="${isActive}"
+          data-category="${escapeHtml(cat.id)}"
+        >
+          <span class="category-card__icon" aria-hidden="true">${escapeHtml(cat.icon || '✦')}</span>
+          <span class="category-card__label">${escapeHtml(cat.label)}</span>
+          <span class="category-card__count">${count} ${count === 1 ? 'craft' : 'crafts'}</span>
+        </button>
+      `;
+    }).join('');
   }
 
   function renderPopularSection(showSections) {

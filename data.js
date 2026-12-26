@@ -62,11 +62,12 @@ window.HANDIVA_REGIONS = [
 
 window.HANDIVA_CATEGORIES = [
   { id: 'all', label: 'All Crafts', icon: '✦' },
-  { id: 'textiles', label: 'Textiles', icon: '🧵' },
   { id: 'pottery', label: 'Pottery', icon: '🏺' },
-  { id: 'metalwork', label: 'Metalwork', icon: '🪔' },
+  { id: 'textiles', label: 'Textiles', icon: '🧵' },
   { id: 'woodwork', label: 'Woodwork', icon: '🪆' },
-  { id: 'painting', label: 'Painting', icon: '🎨' },
+  { id: 'painting', label: 'Paintings', icon: '🎨' },
+  { id: 'jewellery', label: 'Jewellery', icon: '💎' },
+  { id: 'metalwork', label: 'Metal Crafts', icon: '🪔' },
   { id: 'bamboo', label: 'Bamboo', icon: '🧺' }
 ];
 
@@ -345,7 +346,7 @@ window.HANDIVA_CRAFTS = [
     name: 'Bidriware Metalcraft',
     subtitle: 'Matte blackened alloy inlaid with gleaming pure silver',
     category: 'metalwork',
-    categoryLabel: 'Metalwork',
+    categoryLabel: 'Metal Crafts',
     region: 'south',
     regionLabel: 'South India',
     state: 'Karnataka',
@@ -375,7 +376,7 @@ window.HANDIVA_CRAFTS = [
     name: 'Madhubani Painting',
     subtitle: 'Intricate Mithila folk storytelling in double-line ink',
     category: 'painting',
-    categoryLabel: 'Painting',
+    categoryLabel: 'Paintings',
     region: 'east',
     regionLabel: 'East India',
     state: 'Bihar',
@@ -435,7 +436,7 @@ window.HANDIVA_CRAFTS = [
     name: 'Dhokra Brass Craft',
     subtitle: '4,000-year-old lost-wax bronze & brass folk sculpture',
     category: 'metalwork',
-    categoryLabel: 'Metalwork',
+    categoryLabel: 'Metal Crafts',
     region: 'central',
     regionLabel: 'Central India',
     state: 'Chhattisgarh',
@@ -519,6 +520,66 @@ window.HANDIVA_CRAFTS = [
     authenticity: 'Inspect the weave tension and rims: handmade bamboo feels light yet springy, with tight cane bindings securing edges cleanly.',
     care: 'Keep in dry, airy spaces. Brush dust off gently with a dry soft brush; if damp, air dry completely in shade so fibers stay taut.',
     artisanNote: 'Because bamboo matures in 3–5 years and regenerates naturally without replanting, Northeast weaving offers one of India’s most sustainable design traditions.'
+  },
+  {
+    id: 'meenakari-jewellery',
+    name: 'Meenakari Jewellery',
+    subtitle: 'Kiln-fired ruby, emerald & sapphire enamel on gold and silver',
+    category: 'jewellery',
+    categoryLabel: 'Jewellery',
+    region: 'west',
+    regionLabel: 'West India',
+    state: 'Rajasthan',
+    cluster: 'Jaipur (Johari Bazaar)',
+    giTag: true,
+    giYear: '2016',
+    featured: false,
+    image: 'assets/meenakari.svg',
+    fallbackGradient: 'linear-gradient(135deg, #3E1722 0%, #7B2832 55%, #1E4D57 100%)',
+    materials: '22k gold/silver, crushed mineral enamels & kundan stones',
+    craftTime: '5 – 20 days per piece',
+    priceRange: '₹2,800 – ₹95,000+',
+    motifs: ['Lotus Blossom', 'Peacock Plume', 'Kairi Paisley', 'Floral Vine'],
+    story: 'Brought to Jaipur’s royal courts centuries ago, Meenakari fuses jewel-bright mineral glass powders onto finely engraved metal. Even the hidden back of a necklace blooms with delicate ruby and emerald enamel art.',
+    process: [
+      { title: 'Design & Engraving', detail: 'Goldsmiths draw floral motifs and carve shallow recessed channels (khodna) onto the metal surface.' },
+      { title: 'Enamel Grinding', detail: 'Natural mineral glass oxides are ground with water into silky pastes of deep red, green, and blue.' },
+      { title: 'Color Filling & Firing', detail: 'Each hue is applied with tiny quills and kiln-fired individually from highest to lowest melting point.' },
+      { title: 'Polishing & Setting', detail: 'Cooled enamel is buffed to mirror brilliance and paired with kundan stones or pearl drops.' }
+    ],
+    authenticity: 'Genuine Jaipur Meenakari shows crisp metal walls dividing luminous translucent enamel colors — never flat cold-painted resin.',
+    care: 'Store individually in soft velvet pouches away from perfumes, hairspray, and water. Wipe gently with a dry lint-free cloth after wearing.',
+    artisanNote: 'Master Meenakar families in Jaipur’s old walled city keep centuries-old furnace firing schedules passed down verbally across generations.'
+  },
+  {
+    id: 'tarakasi-filigree',
+    name: 'Cuttack Tarakasi Filigree',
+    subtitle: 'Featherlight lacy jewellery woven from pure silver wire',
+    category: 'jewellery',
+    categoryLabel: 'Jewellery',
+    region: 'east',
+    regionLabel: 'East India',
+    state: 'Odisha',
+    cluster: 'Cuttack',
+    giTag: true,
+    giYear: '2024',
+    featured: false,
+    image: 'assets/tarakasi.svg',
+    fallbackGradient: 'linear-gradient(135deg, #19232E 0%, #273647 58%, #637589 100%)',
+    materials: 'Pure sterling silver wire (92.5%+)',
+    craftTime: '3 – 12 days per piece',
+    priceRange: '₹1,400 – ₹18,500',
+    motifs: ['Lotus Medallion', 'Jhumka Bells', 'Paisley Curl', 'Temple Crown'],
+    story: 'Meaning “wire work,” Cuttack’s Tarakasi turns hair-thin silver strands into airy lacework resembling frost on glass. Artisans bend, twist, and solder hundreds of delicate curls to shape earrings, bangles, brooches, and bridal crowns.',
+    process: [
+      { title: 'Wire Drawing', detail: 'Pure silver bars are drawn through steel plates until they form silky filaments thinner than twine.' },
+      { title: 'Frame Shaping', detail: 'Slightly thicker silver wire builds the outer silhouette of a pendant, earring, or medallion.' },
+      { title: 'Lace Filling', detail: 'Tweezers curl fine silver threads into spirals, petals, and herringbone grids nested tightly inside.' },
+      { title: 'Soldering & Brightening', detail: 'Micro-soldering locks every curl seamlessly before traditional polishing restores luminous silver sheen.' }
+    ],
+    authenticity: 'Look for crisp open-air geometry, symmetrical curls, and lightweight comfort — authentic Tarakasi feels delicate yet resilient.',
+    care: 'Keep sealed in anti-tarnish zip pouches away from humidity. Buff lightly with a soft silver polishing cloth when needed.',
+    artisanNote: 'Over 500 years of silver-filigree mastery earned Cuttack Tarakasi its Geographical Indication tag in 2024.'
   }
 ];
 
