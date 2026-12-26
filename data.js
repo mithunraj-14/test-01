@@ -804,6 +804,62 @@ window.HANDIVA_CRAFTS = [
 ];
 
 window.HANDIVA_GUIDE = {
+  lessons: [
+    {
+      icon: '🏛️',
+      level: '2 min read',
+      title: 'Why Handicrafts Define Regions',
+      summary: 'Indian crafts evolved from local geography — silk flourishes along misty river valleys, quartz pottery thrives in desert Jaipur, bamboo dominates rainforest Northeast, and river-clay sculpting shapes Bengal.',
+      takeaway: 'Every material tells you the climate, soil, and history of its birthplace.'
+    },
+    {
+      icon: '🧵',
+      level: '2 min read',
+      title: 'Handloom vs. Machine-Made',
+      summary: 'On a wooden handloom, artisans throw shuttles by hand, leaving slight charming variations and tidy floating threads on the reverse. Machine-made cloth repeats identically and feels uniformly slick.',
+      takeaway: 'Flip the textile over — organic texture on the back is the signature of human hands.'
+    },
+    {
+      icon: '🌿',
+      level: '2 min read',
+      title: 'Natural Dyes & Earth Pigments',
+      summary: 'Traditional artisans color cloth and paper using indigo leaves, madder root, pomegranate peel, turmeric, iron rust, and soot. Unlike synthetic dyes, plant colors age gently into softer, richer tones.',
+      takeaway: 'Natural Ajrakh and Madhubani hues carry warmth and subtle earthiness rather than neon glare.'
+    },
+    {
+      icon: '🎨',
+      level: '3 min read',
+      title: 'Storytelling Through Folk Art',
+      summary: 'From Bihar’s double-line Madhubani court paintings to Tamil Nadu’s gold-foiled Thanjavur works, traditional Indian art records epics, seasons, weddings, nature, and village prayers.',
+      takeaway: 'Patterns like lotus, fish, peacock, and tree of life carry symbols of luck and harmony.'
+    }
+  ],
+  quiz: [
+    {
+      question: 'Which famous Jaipur craft is made from crushed quartz stone instead of clay?',
+      options: ['Bankura Terracotta', 'Jaipur Blue Pottery', 'Aranmula Kannadi'],
+      answer: 1,
+      explain: 'Jaipur Blue Pottery uses powdered quartz, glass, gum, and fuller’s earth — with no clay at all!'
+    },
+    {
+      question: 'From which Indian state does the Aranmula Kannadi metal mirror originate?',
+      options: ['Kerala', 'Rajasthan', 'Assam'],
+      answer: 0,
+      explain: 'Aranmula Kannadi is cast from a secret copper-tin alloy by hereditary families in Kerala.'
+    },
+    {
+      question: 'What does “Cire Perdue” mean in Dhokra brass craft?',
+      options: ['Silver wire inlay', 'Lost-wax casting', 'Natural indigo dyeing'],
+      answer: 1,
+      explain: 'Dhokra artisans wrap beeswax threads over clay cores; molten brass melts the wax out to create a one-of-a-kind sculpture.'
+    },
+    {
+      question: 'Which naturally golden silk comes uniquely from the valleys of Assam?',
+      options: ['Kanjeevaram Silk', 'Banarasi Silk', 'Assam Muga Silk'],
+      answer: 2,
+      explain: 'Muga silk gets its warm honey-gold shimmer naturally from wild silkworms feeding on Assam’s Som trees.'
+    }
+  ],
   giFacts: [
     {
       title: 'What is a GI Tag?',

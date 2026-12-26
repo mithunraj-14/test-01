@@ -28,6 +28,10 @@
     savedFilter: 'all',
     savedSort: 'recent',
     savedIds: loadSaved(),
+    quizIndex: 0,
+    quizScore: 0,
+    quizSelected: null,
+    quizDone: false,
     theme: loadTheme(),
     openCraftId: null,
     detailTab: 'story',
@@ -892,10 +896,78 @@
     gridEl.innerHTML = displayed.map(renderCraftCard).join('');
   }
 
+  function renderQuiz() {
+    const body = document.getElementById('quizBody');
+    const badge = document.getElementById('quizProgressBadge');
+    const questions = guide.quiz || [];
+    if (!body || !questions.length) return;
+
+    if (state.quizDone) {
+      if (badge) badge.textContent = 'Done';
+      const pct = Math.round((state.quizScore / questions.length) * 100);
+      const msg = pct === 100
+        ? 'Brilliant! You know India’s living craft traditions well.'
+        : pct >= 50
+          ? 'Great job! Explore more craft cards to master the rest.'
+          : 'Fun start! Browse the quick lessons above and try again.';
+      body.innerHTML = `
+        <div class="quiz-result">
+          <span class="quiz-result__score">${state.quizScore} / ${questions.length}</span>
+          <p>${escapeHtml(msg)}</p>
+          <button type="button" class="btn btn--primary" id="quizRestartBtn">Try Again</button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = questions[state.quizIndex];
+    if (!q) return;
+    if (badge) badge.textContent = `${state.quizIndex + 1} / ${questions.length}`;
+
+    const answered = state.quizSelected !== null;
+    body.innerHTML = `
+      <p class="quiz-question">${escapeHtml(q.question)}</p>
+      <div class="quiz-options">
+        ${q.options.map((opt, idx) => {
+          let cls = 'quiz-option';
+          if (answered) {
+            if (idx === q.answer) cls += ' is-correct';
+            else if (idx === state.quizSelected) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" data-quiz-option="${idx}" ${answered ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
+        }).join('')}
+      </div>
+      ${answered ? `
+        <p class="quiz-feedback"><strong>${state.quizSelected === q.answer ? 'Correct!' : 'Not quite:'}</strong> ${escapeHtml(q.explain)}</p>
+        <div class="quiz-actions">
+          <span class="result-count">Score: ${state.quizScore}</span>
+          <button type="button" class="btn btn--primary" id="quizNextBtn">${state.quizIndex === questions.length - 1 ? 'See Score' : 'Next Question →'}</button>
+        </div>
+      ` : ''}
+    `;
+  }
+
   function renderGuide() {
+    const lessonsEl = document.getElementById('learningLessonsGrid');
     const giEl = document.getElementById('giFactsList');
     const careEl = document.getElementById('careTipsList');
     const glossaryEl = document.getElementById('glossaryGrid');
+
+    if (lessonsEl) {
+      lessonsEl.innerHTML = (guide.lessons || []).map((lesson) => `
+        <article class="lesson-card">
+          <div class="lesson-card__top">
+            <span class="lesson-card__icon" aria-hidden="true">${escapeHtml(lesson.icon)}</span>
+            <span class="lesson-card__time">${escapeHtml(lesson.level)}</span>
+          </div>
+          <h3 class="lesson-card__title">${escapeHtml(lesson.title)}</h3>
+          <p class="lesson-card__summary">${escapeHtml(lesson.summary)}</p>
+          <p class="lesson-card__takeaway">Key tip: ${escapeHtml(lesson.takeaway)}</p>
+        </article>
+      `).join('');
+    }
+
+    renderQuiz();
 
     if (giEl) {
       giEl.innerHTML = guide.giFacts.map((fact) => `
@@ -1609,6 +1681,38 @@
       if (catBtn) {
         state.category = catBtn.getAttribute('data-category');
         renderExplore();
+        return;
+      }
+
+      // Learning quiz interactions (Prompt 16)
+      const quizOptBtn = target.closest('[data-quiz-option]');
+      if (quizOptBtn && state.quizSelected === null) {
+        const chosen = Number(quizOptBtn.getAttribute('data-quiz-option'));
+        const q = (guide.quiz || [])[state.quizIndex];
+        state.quizSelected = chosen;
+        if (q && chosen === q.answer) state.quizScore += 1;
+        renderQuiz();
+        return;
+      }
+
+      if (target.closest('#quizNextBtn')) {
+        const total = (guide.quiz || []).length;
+        if (state.quizIndex + 1 >= total) {
+          state.quizDone = true;
+        } else {
+          state.quizIndex += 1;
+          state.quizSelected = null;
+        }
+        renderQuiz();
+        return;
+      }
+
+      if (target.closest('#quizRestartBtn')) {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizSelected = null;
+        state.quizDone = false;
+        renderQuiz();
         return;
       }
 
