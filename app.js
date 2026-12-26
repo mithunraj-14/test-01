@@ -426,12 +426,50 @@
     }).join('');
   }
 
+  function renderGallery(showSections) {
+    const section = document.getElementById('gallerySection');
+    const grid = document.getElementById('galleryGrid');
+    const countEl = document.getElementById('galleryCount');
+    if (!section || !grid) return;
+
+    section.hidden = !showSections;
+    if (!showSections) return;
+
+    if (countEl) {
+      countEl.textContent = `${crafts.length} images`;
+    }
+
+    grid.innerHTML = crafts.map((craft) => `
+      <figure
+        class="gallery-tile"
+        data-open-craft="${escapeHtml(craft.id)}"
+        tabindex="0"
+        role="button"
+        aria-label="${escapeHtml(craft.name)} from ${escapeHtml(craft.state)}"
+        style="background: ${escapeHtml(craft.fallbackGradient)};"
+      >
+        <img
+          src="${escapeHtml(craft.image)}"
+          alt="${escapeHtml(craft.name)} — traditional handicraft from ${escapeHtml(craft.state)}"
+          loading="lazy"
+          onerror="this.style.opacity='0'"
+        />
+        <div class="gallery-tile__scrim" aria-hidden="true"></div>
+        <figcaption class="gallery-tile__caption">
+          <span class="gallery-tile__state">${escapeHtml(craft.state)}</span>
+          <span class="gallery-tile__name">${escapeHtml(craft.name)}</span>
+        </figcaption>
+      </figure>
+    `).join('');
+  }
+
   function renderExplore() {
     const isFiltering = Boolean(state.search.trim()) || state.category !== 'all' || state.giOnly;
     renderHero();
     renderCategoryPills();
     renderPopularSection(!isFiltering);
     renderFeaturedProducts(!isFiltering);
+    renderGallery(!isFiltering);
 
     const filtered = getFilteredCrafts();
     const grid = document.getElementById('craftGrid');

@@ -1307,7 +1307,84 @@ img {
   color: var(--text-subtle);
 }
 
-/* Featured Products Grid */
+/* Traditional Handicrafts Gallery (Prompt 8) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  margin: 0;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.gallery-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-tile__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 13, 10, 0.88) 0%,
+    rgba(20, 13, 10, 0.34) 42%,
+    rgba(20, 13, 10, 0.04) 72%
+  );
+  pointer-events: none;
+}
+
+.gallery-tile__caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  color: #FAF6F0;
+  pointer-events: none;
+}
+
+.gallery-tile__state {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #F2C879;
+  margin-bottom: 2px;
+}
+
+.gallery-tile__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.18;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+/* Browse All & Product Grids */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2416,7 +2493,8 @@ img {
   }
 
   .craft-grid,
-  .product-grid {
+  .product-grid,
+  .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
@@ -2476,7 +2554,8 @@ img {
     gap: 18px;
   }
 
-  .craft-grid {
+  .craft-grid,
+  .gallery-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
   }
