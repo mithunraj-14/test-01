@@ -416,6 +416,10 @@
             <span class="craft-card__region">${escapeHtml(craft.state)}</span>
             <h3 class="popular-card__title">${escapeHtml(craft.name)}</h3>
             <p class="popular-card__meta">${escapeHtml(craft.categoryLabel)} · ${escapeHtml(craft.cluster)}</p>
+            <div class="popular-card__foot">
+              <span class="popular-card__price">${escapeHtml(craft.priceRange)}</span>
+              ${craft.giTag ? '<span class="badge badge--gi">GI</span>' : ''}
+            </div>
           </div>
         </article>
       `;
