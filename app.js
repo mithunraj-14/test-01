@@ -712,7 +712,15 @@
     let panelHtml = '';
     if (state.detailTab === 'story') {
       panelHtml = `
-        <p>${escapeHtml(craft.story)}</p>
+        <div class="detail-copy-block">
+          <span class="fact-box__label">Description</span>
+          <p>${escapeHtml(craft.story)}</p>
+        </div>
+        ${craft.culturalImportance ? `
+        <div class="note-box note-box--cultural">
+          <h4>Cultural Importance</h4>
+          <p>${escapeHtml(craft.culturalImportance)}</p>
+        </div>` : ''}
         <div class="note-box">
           <h4>Artisan Cluster</h4>
           <p>${escapeHtml(craft.artisanNote)}</p>

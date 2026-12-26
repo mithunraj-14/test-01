@@ -181,6 +181,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹6,000 – ₹65,000+',
     motifs: ['Kairi (Paisley)', 'Shikargah (Flora)', 'Jali Lattice', 'Mina Enamel Dots'],
     story: 'Woven along the narrow lanes of Varanasi for centuries, Banarasi brocade evolved from a confluence of ancient Indian silk weaving and Mughal floral ornament. Each motif is plotted on graph cards called naksha before being interlaced weft-by-weft on a pit loom.',
+    culturalImportance: 'A cherished heirloom in Indian weddings and sacred ceremonies, Banarasi silk symbolizes prosperity, blessing, and the centuries-old coexistence of Ganga–Jamuni craft traditions in Varanasi.',
     process: [
       { title: 'Naksha Patterning', detail: 'Master designers sketch floral vines and perforate Jacquard cards to guide each warp lift.' },
       { title: 'Yarn Dyeing & Twisting', detail: 'Raw mulberry silk is degummed, dyed in luminous jewel tones, and twisted for strength.' },
@@ -211,6 +212,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹8,500 – ₹1,20,000+',
     motifs: ['Badam (Almond Paisley)', 'Chinar Leaf', 'Hashiya Border', 'Jaal All-Over'],
     story: 'Collected each spring as Changthangi goats naturally shed their winter undercoat across high-altitude Ladakh, Pashmina fibers are hand-spun on wooden yender wheels in Srinagar before being woven and embroidered with fine Sozni stitches.',
+    culturalImportance: 'Long regarded as a symbol of Himalayan grace and royal patronage, Pashmina supports pastoral Ladakhi herders and urban Kashmiri artisans alike, keeping one of the world’s finest wool lineages alive.',
     process: [
       { title: 'Spring Combing', detail: 'Herders gently comb the soft winter underfleece without harming the goats.' },
       { title: 'Hand-Spinning', detail: 'Women spin wispy clouds of fiber into impossibly fine yarn using a traditional yender wheel.' },
@@ -241,6 +243,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹350 – ₹4,800',
     motifs: ['Lotus Petals', 'Mughal Vines', 'Peacocks', 'Geometric Borders'],
     story: 'Unlike ordinary earthenware, Jaipur Blue Pottery contains no clay at all. Its luminous milky body is shaped from powdered quartz, glass, gum, and multani mitti, hand-painted with mineral oxides, and fired once at low temperature.',
+    culturalImportance: 'Iconic to Rajasthan’s architectural identity, Blue Pottery reflects a vibrant cultural bridge between Persian glaze artistry and Jaipur’s palace aesthetics, turning everyday vessels into luminous art.',
     process: [
       { title: 'Quartz Dough Mixing', detail: 'Powdered quartz, glass cullet, sajji, and gum are kneaded with water into a pliable paste.' },
       { title: 'Molding & Smoothing', detail: 'Forms are pressed in plaster molds, sun-dried, and gently sanded smooth with stone.' },
@@ -271,6 +274,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹950 – ₹7,500',
     motifs: ['Starburst (Taro)', 'Trefoil Cloud', 'Ripple Wave', 'Diamond Lattice'],
     story: 'Meaning “keep it today” or linked to the Arabic word for blue, Ajrakh is a meditative dialogue between sun, river water, and carved wood. Artisans align multiple wooden blocks with pinpoint precision to print jewel-like symmetry on both sides.',
+    culturalImportance: 'Historically worn as a badge of honor and hospitality by desert pastoralists across Kutch and Sindh, Ajrakh encodes sacred cosmic geometry reflecting night skies, rivers, and desert earth.',
     process: [
       { title: 'Scouring & Mordanting', detail: 'Cotton is washed with camel dung, harda (myrobalan), and oils to open fibers for natural dyes.' },
       { title: 'Resist Printing', detail: 'Lime and gum paste are stamped with hand-carved teak blocks to protect white outlines.' },
@@ -301,6 +305,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹7,500 – ₹80,000+',
     motifs: ['Temple Spire (Korvai)', 'Yali Mythical Lion', 'Peacock (Mayil)', 'Checks & Coins'],
     story: 'Born in the temple town of Kanchipuram, Kanjeevaram silk is prized for its heirloom weight and shimmering contrast borders. Using the Korvai technique, weavers lock a separately dyed border onto the body so tightly that it never tears away.',
+    culturalImportance: 'Deeply woven into Tamil wedding rituals, Bharatanatyam recitals, and temple festivals, each Kanjeevaram saree is treasured across generations as an auspicious emblem of South Indian heritage.',
     process: [
       { title: 'Three-Ply Twisting', detail: 'Three silk threads are twisted together, lending Kanjeevaram its famous drape and durability.' },
       { title: 'Warp & Contrast Setup', detail: 'Body and border warps are tensioned independently in bold complementary temple hues.' },
@@ -331,6 +336,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹200 – ₹2,500',
     motifs: ['Spinning Tops', 'Nested Dolls', 'Smooth Animal Figures', 'Rattles'],
     story: 'Affectionately called “Gombegala Ooru” (Toy Town), Channapatna blends smooth locally grown ivorywood with safe plant-dyed lacquer made from turmeric, indigo, kumkum, and shellac — making these bright heirlooms safe even for toddlers.',
+    culturalImportance: 'Celebrated in Karnataka’s Dasara doll displays (Gombe Habba), Channapatna toys carry forward centuries of joyful, chemical-free childhood play and sustainable rural craftsmanship.',
     process: [
       { title: 'Wood Seasoning', detail: 'Soft, fine-grained Wrightia tinctoria (aale mara) logs are air-dried until crack-free.' },
       { title: 'Lathe Turning', detail: 'Artisans shape spheres, curves, and miniature figures using hand chisels on spinning lathes.' },
@@ -361,6 +367,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹1,200 – ₹18,000',
     motifs: ['Poppy Flower (Phool)', 'Star & Vine', 'Fish Scale', 'Aftaba Crest'],
     story: 'Unique to the Deccan town of Bidar, Bidriware captivates through dramatic contrast: jet-black matte metal etched and inlaid with luminous pure silver wire. Its unforgettable obsidian patina comes from mineral-rich soil collected inside Bidar Fort.',
+    culturalImportance: 'An emblem of Karnataka’s Deccan courtly refinement, Bidriware fuses Persian-inspired floral geometry with rare local earth chemistry found nowhere else in India.',
     process: [
       { title: 'Alloy Casting', detail: 'A molten blend of 16 parts zinc to 1 part copper is cast in smooth clay-sand molds.' },
       { title: 'Chiseling Patterns', detail: 'Fine steel chisels engrave floral outlines onto the bright silvery surface.' },
@@ -391,6 +398,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹600 – ₹15,000',
     motifs: ['Lotus & Fish', 'Tree of Life', 'Peacock Duet', 'Kohbar Fertility Mandalas'],
     story: 'Originally painted by women on freshly plastered mud walls to celebrate weddings and harvests in Bihar’s Mithila region, Madhubani art fills every corner with rhythm — celebrating harmony between people, rivers, sun, moon, and forests.',
+    culturalImportance: 'Passing from mothers to daughters for centuries, Madhubani transforms household courtyards into living storybooks of weddings (Kohbar), festivals, ecology, and women’s cultural voice.',
     process: [
       { title: 'Paper Sizing', detail: 'Handmade paper is lightly treated to create a warm, matte, ink-friendly surface.' },
       { title: 'Double-Line Drawing', detail: 'Using twigs or bamboo nibs, artists draw expressive double borders without leaving empty voids.' },
@@ -421,6 +429,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹300 – ₹6,500',
     motifs: ['Long-Necked Horse', 'Temple Relief Panels', 'Sacred Elephants', 'Folk Musicians'],
     story: 'Recognized globally as an emblem of Indian craft, the elongated Bankura horse began as a devotional offering placed beneath village banyan trees. Wheel-thrown hollow parts are joined smoothly and baked to warm terracotta red.',
+    culturalImportance: 'Offered in rural Bengali shrines as prayers for harvest and protection, the Bankura horse also serves as the iconic national logo of the All India Handicrafts Board.',
     process: [
       { title: 'Clay Tempering', detail: 'Fine river clay is blended with sand and wedged carefully to prevent air pockets.' },
       { title: 'Component Throwing', detail: 'Legs, neck, torso, and tall arched ears are thrown separately on a hand-spun wheel.' },
@@ -451,6 +460,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹650 – ₹12,000',
     motifs: ['Coiled Deer & Bulls', 'Tribal Musicians', 'Oil Lamps (Diya)', 'Story Vessels'],
     story: 'Using the exact lost-wax (cire perdue) technique glimpsed in Indus Valley artifacts, Dhokra artisans sculpt each clay core with coiled beeswax threads. Because the clay mold is shattered after pouring, every single piece is truly one of a kind.',
+    culturalImportance: 'Continuously practiced for over 4,000 years, Dhokra preserves living tribal folklore, forest deities, and musical traditions across central India’s indigenous communities.',
     process: [
       { title: 'Clay Core Building', detail: 'A rough figurine shape is built from river clay and paddy husk, then dried in shade.' },
       { title: 'Wax-Thread Sculpting', detail: 'Hand-rolled threads of beeswax are wound tightly over the core to form lively textures.' },
@@ -481,6 +491,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹9,000 – ₹75,000+',
     motifs: ['Kaziranga Rhino', 'Japi Hat', 'Kalka Vine', 'Diamond Buti'],
     story: 'Spun by semi-domesticated silkworms found solely in the lush valleys of Assam, Muga is famous for its natural liquid-gold luster — achieved with zero yellow dye. Remarkably, its golden shimmer grows richer and brighter with every gentle wash.',
+    culturalImportance: 'Once reserved for Ahom royalty, Muga silk is worn during Bihu celebrations and weddings as the luminous pride of Assamese cultural identity and ecological harmony.',
     process: [
       { title: 'Som-Leaf Rearing', detail: 'Silkworms feed outdoors on aromatic Som and Sualu trees across misty Brahmaputra groves.' },
       { title: 'Cocoon Reeling', detail: 'Steamed golden cocoons are skillfully reeled into strong, lustrous filaments by hand.' },
@@ -511,6 +522,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹250 – ₹4,200',
     motifs: ['Herringbone Weave', 'Hexagonal Open Mesh', 'Spiral Rim Bindings', 'Japi Curves'],
     story: 'In Northeast India, bamboo is poetry in architecture. From featherlight fish traps and ceremonial Japi hats to contemporary pendant lamps and tea trays, split-bamboo weavers transform a fast-growing renewable grass into lasting sculpture.',
+    culturalImportance: 'Central to daily hospitality, music, shelter, and Bihu rituals across Assam and Tripura, bamboo weaving embodies zero-waste living deeply rooted in Northeast community life.',
     process: [
       { title: 'Selective Harvesting', detail: 'Mature culms are harvested in dry winter months when starch levels are lowest and strength peaks.' },
       { title: 'Precision Splitting', detail: 'Artisans shave silky, even millimeter-thin strips using curved dao blades.' },
@@ -541,6 +553,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹2,800 – ₹95,000+',
     motifs: ['Lotus Blossom', 'Peacock Plume', 'Kairi Paisley', 'Floral Vine'],
     story: 'Brought to Jaipur’s royal courts centuries ago, Meenakari fuses jewel-bright mineral glass powders onto finely engraved metal. Even the hidden back of a necklace blooms with delicate ruby and emerald enamel art.',
+    culturalImportance: 'Prized in Rajasthani bridal trousseaus and festive heirlooms, Meenakari celebrates hidden beauty — honoring the belief that even the side touching the wearer’s heart deserves royal artistry.',
     process: [
       { title: 'Design & Engraving', detail: 'Goldsmiths draw floral motifs and carve shallow recessed channels (khodna) onto the metal surface.' },
       { title: 'Enamel Grinding', detail: 'Natural mineral glass oxides are ground with water into silky pastes of deep red, green, and blue.' },
@@ -571,6 +584,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹1,400 – ₹18,500',
     motifs: ['Lotus Medallion', 'Jhumka Bells', 'Paisley Curl', 'Temple Crown'],
     story: 'Meaning “wire work,” Cuttack’s Tarakasi turns hair-thin silver strands into airy lacework resembling frost on glass. Artisans bend, twist, and solder hundreds of delicate curls to shape earrings, bangles, brooches, and bridal crowns.',
+    culturalImportance: 'Celebrated in Odissi classical dance ornaments and grand Durga Puja silver pandals (Chandi Medha), Tarakasi embodies Odisha’s enduring devotion and jewel-like precision.',
     process: [
       { title: 'Wire Drawing', detail: 'Pure silver bars are drawn through steel plates until they form silky filaments thinner than twine.' },
       { title: 'Frame Shaping', detail: 'Slightly thicker silver wire builds the outer silhouette of a pendant, earring, or medallion.' },
@@ -601,6 +615,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹2,400 – ₹28,000',
     motifs: ['Valkannadi Crest', 'Temple Stand', 'Floral Brass Frame', 'Lotus Finial'],
     story: 'Unlike ordinary glass mirrors that reflect from behind glass, Kerala’s Aranmula Kannadi is a front-surface metal mirror cast from a closely guarded family alloy of copper and tin. Hand-polished for days with velvet and rice-husk ash, it eliminates secondary glare.',
+    culturalImportance: 'Treasured as one of Kerala’s eight auspicious items (Ashtamangalya) during Vishu and weddings, Aranmula Kannadi is believed to invite clarity, fortune, and timeless blessing into a home.',
     process: [
       { title: 'Clay Mold Making', detail: 'Fine alluvial silt from the Pamba river banks shapes a two-part hollow oval mold.' },
       { title: 'Alloy Pouring', detail: 'A precise secret ratio of copper and tin is melted and poured slowly into the kiln-fired mold.' },
@@ -631,6 +646,7 @@ window.HANDIVA_CRAFTS = [
     priceRange: '₹3,200 – ₹45,000+',
     motifs: ['Prabhavali Arch', 'Sacred Lotus', 'Silk Curtains', 'Temple Pillars'],
     story: 'Flourishing under the Maratha Nayaka courts of Thanjavur in Tamil Nadu, this luminous classical painting tradition layers rich mineral hues beside raised limestone gesso reliefs wrapped in genuine 22-karat gold foil and uncut glass gems.',
+    culturalImportance: 'Often placed at the heart of South Indian home shrines, Thanjavur paintings preserve Tamil Nadu’s temple iconography, classical music heritage, and devotional storytelling in shimmering gold.',
     process: [
       { title: 'Board & Cloth Base', detail: 'Cotton canvas is adhered tightly to a seasoned wooden plank and smoothed with fine chalk paste.' },
       { title: 'Sketch & Gem Inlay', detail: 'Sacred arches and pillars are sketched and studded with sparkling Jaipur glass stones.' },

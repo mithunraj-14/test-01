@@ -2433,6 +2433,24 @@ img {
   margin-bottom: 12px;
 }
 
+.detail-copy-block {
+  margin-bottom: 14px;
+}
+
+.detail-copy-block p {
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.note-box--cultural {
+  border-left-color: var(--primary);
+  background:
+    linear-gradient(135deg, var(--primary-soft), transparent 72%),
+    var(--bg-soft);
+}
+
 .note-box--gold {
   border-left-color: var(--gold);
 }
