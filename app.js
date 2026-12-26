@@ -24,6 +24,7 @@
     giOnly: false,
     activeRegion: 'south',
     activeState: 'all',
+    selectedExplorerState: 'Tamil Nadu',
     savedIds: loadSaved(),
     theme: loadTheme(),
     openCraftId: null,
@@ -645,6 +646,88 @@
     }
   }
 
+  // ---------- Dedicated State Explorer Page (Prompt 11) ----------
+  function renderStatesPage() {
+    const dropdown = document.getElementById('stateDropdown');
+    const cardGrid = document.getElementById('stateCardGrid');
+    const totalCount = document.getElementById('statesTotalCount');
+    const banner = document.getElementById('stateBanner');
+    const heading = document.getElementById('stateShowcaseHeading');
+    const showcaseCount = document.getElementById('stateShowcaseCount');
+    const showcaseGrid = document.getElementById('stateShowcaseGrid');
+
+    const states = getUniqueStates();
+    if (!states.length) return;
+    if (!states.includes(state.selectedExplorerState)) {
+      state.selectedExplorerState = states[0];
+    }
+
+    if (totalCount) {
+      totalCount.textContent = `${states.length} states`;
+    }
+
+    if (dropdown) {
+      dropdown.innerHTML = states.map((st) => {
+        const count = crafts.filter((c) => c.state === st).length;
+        return `<option value="${escapeHtml(st)}" ${st === state.selectedExplorerState ? 'selected' : ''}>${escapeHtml(st)} (${count} ${count === 1 ? 'craft' : 'crafts'})</option>`;
+      }).join('');
+    }
+
+    if (cardGrid) {
+      cardGrid.innerHTML = states.map((st) => {
+        const stCrafts = crafts.filter((c) => c.state === st);
+        const lead = stCrafts[0];
+        const isActive = st === state.selectedExplorerState;
+        return `
+          <button
+            type="button"
+            class="state-tile ${isActive ? 'is-active' : ''}"
+            data-explorer-state="${escapeHtml(st)}"
+            aria-pressed="${isActive}"
+          >
+            <span class="state-tile__thumb" style="background: ${escapeHtml(lead.fallbackGradient)};">
+              <img src="${escapeHtml(lead.image)}" alt="" loading="lazy" onerror="this.style.opacity='0'" />
+            </span>
+            <span class="state-tile__info">
+              <span class="state-tile__name">${escapeHtml(st)}</span>
+              <span class="state-tile__meta">${stCrafts.length} ${stCrafts.length === 1 ? 'handicraft' : 'handicrafts'}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    const activeCrafts = crafts.filter((c) => c.state === state.selectedExplorerState);
+    const regionObj = regions.find((r) => r.id === (activeCrafts[0] && activeCrafts[0].region));
+    const giCount = activeCrafts.filter((c) => c.giTag).length;
+    const clusters = [...new Set(activeCrafts.map((c) => c.cluster))].join(' · ');
+    const catLabels = [...new Set(activeCrafts.map((c) => c.categoryLabel))];
+
+    if (banner) {
+      banner.innerHTML = `
+        <p class="eyebrow">${escapeHtml(regionObj ? regionObj.label : 'India')} · State Heritage</p>
+        <h2 class="state-banner__title">${escapeHtml(state.selectedExplorerState)}</h2>
+        <p class="state-banner__meta">${escapeHtml(clusters)}</p>
+        <p class="state-banner__desc">${escapeHtml(regionObj ? regionObj.description : 'Explore authentic regional handicrafts from this Indian state.')}</p>
+        <div class="state-banner__pills">
+          <span class="badge badge--primary">${activeCrafts.length} ${activeCrafts.length === 1 ? 'Traditional Craft' : 'Traditional Crafts'}</span>
+          ${giCount ? `<span class="badge badge--gi">${giCount} GI Tagged</span>` : ''}
+          ${catLabels.map((lbl) => `<span class="badge badge--soft">${escapeHtml(lbl)}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    if (heading) {
+      heading.textContent = `Handicrafts of ${state.selectedExplorerState}`;
+    }
+    if (showcaseCount) {
+      showcaseCount.textContent = `${activeCrafts.length} ${activeCrafts.length === 1 ? 'craft' : 'crafts'}`;
+    }
+    if (showcaseGrid) {
+      showcaseGrid.innerHTML = activeCrafts.map(renderCraftCard).join('');
+    }
+  }
+
   function renderSaved() {
     const savedCrafts = crafts.filter((c) => state.savedIds.has(c.id));
     const count = savedCrafts.length;
@@ -906,6 +989,7 @@
     persistSaved();
     renderExplore();
     renderRegions();
+    renderStatesPage();
     renderSaved();
     if (state.openCraftId) renderDetailSheet();
   }
@@ -914,7 +998,7 @@
   function switchTab(tab, updateHash = true) {
     const aliasMap = { regions: 'explore', guide: 'profile' };
     const normalized = aliasMap[tab] || tab;
-    const validTabs = ['home', 'explore', 'saved', 'profile'];
+    const validTabs = ['home', 'explore', 'states', 'saved', 'profile'];
     const target = validTabs.includes(normalized) ? normalized : 'home';
     state.activeTab = target;
 
@@ -922,14 +1006,19 @@
       v.classList.toggle('is-active', v.id === `view-${target}`);
     });
 
+    const navHighlight = target === 'states' ? 'explore' : target;
     document.querySelectorAll('[data-tab]').forEach((btn) => {
-      const isActive = btn.getAttribute('data-tab') === target;
+      const isActive = btn.getAttribute('data-tab') === navHighlight;
       btn.classList.toggle('is-active', isActive);
       if (btn.classList.contains('bottom-nav__item')) {
         if (isActive) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       }
     });
+
+    if (target === 'states') {
+      renderStatesPage();
+    }
 
     if (updateHash && location.hash !== `#${target}`) {
       history.replaceState(null, '', `#${target}`);
@@ -1217,6 +1306,29 @@
       });
     }
 
+    // Open dedicated State Explorer page (Prompt 11)
+    const openStatesFromHomeBtn = document.getElementById('openStatesFromHomeBtn');
+    if (openStatesFromHomeBtn) {
+      openStatesFromHomeBtn.addEventListener('click', () => switchTab('states'));
+    }
+    const openStatesPageBtn = document.getElementById('openStatesPageBtn');
+    if (openStatesPageBtn) {
+      openStatesPageBtn.addEventListener('click', () => switchTab('states'));
+    }
+    const statesBackBtn = document.getElementById('statesBackBtn');
+    if (statesBackBtn) {
+      statesBackBtn.addEventListener('click', () => switchTab('explore'));
+    }
+    const stateDropdown = document.getElementById('stateDropdown');
+    if (stateDropdown) {
+      stateDropdown.addEventListener('change', () => {
+        state.selectedExplorerState = stateDropdown.value;
+        renderStatesPage();
+        const showcase = document.getElementById('stateShowcase');
+        if (showcase) showcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
     // Search inputs (Home + Explore synced — Prompt 10)
     const searchInput = document.getElementById('searchInput');
     const clearBtn = document.getElementById('clearSearchBtn');
@@ -1340,6 +1452,16 @@
         return;
       }
 
+      // Dedicated State Explorer card (Prompt 11)
+      const explorerStateBtn = target.closest('[data-explorer-state]');
+      if (explorerStateBtn) {
+        state.selectedExplorerState = explorerStateBtn.getAttribute('data-explorer-state');
+        renderStatesPage();
+        const showcase = document.getElementById('stateShowcase');
+        if (showcase) showcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
       // State filter chip
       const stateEl = target.closest('[data-select-state]');
       if (stateEl) {
@@ -1414,6 +1536,7 @@
     applyTheme(state.theme);
     renderExplore();
     renderRegions();
+    renderStatesPage();
     renderSaved();
     renderGuide();
     updateAccountUI();
@@ -1422,7 +1545,7 @@
     const initialHash = location.hash.replace('#', '');
     if (initialHash === 'login' || initialHash === 'signup') {
       showAuth(initialHash, false);
-    } else if (['home', 'explore', 'regions', 'saved', 'profile', 'guide'].includes(initialHash)) {
+    } else if (['home', 'explore', 'states', 'regions', 'saved', 'profile', 'guide'].includes(initialHash)) {
       dismissWelcome(initialHash, false);
     } else {
       showWelcome(false);
