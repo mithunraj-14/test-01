@@ -2653,6 +2653,69 @@ img {
   margin-bottom: 16px;
 }
 
+/* Database Status Card (Prompt 19) */
+.db-status-card {
+  margin-bottom: 14px;
+}
+
+.db-status-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.db-badge {
+  background: rgba(45, 106, 79, 0.14);
+  color: #1D573E;
+  backdrop-filter: none;
+}
+
+[data-theme="dark"] .db-badge {
+  background: rgba(110, 200, 155, 0.18);
+  color: #93DFB8;
+}
+
+.db-counts-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.db-count-pill {
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.db-count-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.db-count-pill span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
+
+.db-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .preferences-card {
   display: flex;
   align-items: center;

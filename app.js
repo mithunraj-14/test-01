@@ -10,7 +10,8 @@
   const STORAGE_USERS = 'handiva_users_v1';
   const STORAGE_SESSION = 'handiva_session_v1';
 
-  const crafts = window.HANDIVA_CRAFTS || [];
+  const db = window.HandivaDB || null;
+  let crafts = window.HANDIVA_CRAFTS || [];
   const regions = window.HANDIVA_REGIONS || [];
   const categories = window.HANDIVA_CATEGORIES || [];
   const popularIds = window.HANDIVA_POPULAR_IDS || [];
@@ -59,6 +60,56 @@
       localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.savedIds]));
     } catch {
       // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  function activeDbOwner() {
+    return state.user && state.user.email ? state.user.email : 'guest';
+  }
+
+  async function refreshDbStatusUI() {
+    if (!db) return;
+    const engineEl = document.getElementById('dbEngineText');
+    const badgeEl = document.getElementById('dbStatusBadge');
+    const uEl = document.getElementById('dbUsersCount');
+    const cEl = document.getElementById('dbCraftsCount');
+    const fEl = document.getElementById('dbFavsCount');
+
+    try {
+      const stats = await db.getStats();
+      if (engineEl) {
+        engineEl.textContent = `Connected via ${stats.engine} (HandivaDB v1) — stores users, crafts & favourites.`;
+      }
+      if (badgeEl) badgeEl.textContent = 'Connected';
+      if (uEl) uEl.textContent = String(stats.users);
+      if (cEl) cEl.textContent = String(stats.handicrafts);
+      if (fEl) fEl.textContent = String(stats.favorites);
+    } catch {
+      if (engineEl) engineEl.textContent = 'Using local fallback storage.';
+      if (badgeEl) badgeEl.textContent = 'Offline';
+    }
+  }
+
+  async function syncFavoritesFromDB() {
+    if (!db) return;
+    try {
+      const favIds = await db.getFavorites(activeDbOwner());
+      // Migrate any pre-existing localStorage guest saves once when DB is empty
+      if (!favIds.length && !state.user && state.savedIds.size > 0) {
+        for (const id of state.savedIds) {
+          await db.addFavorite('guest', id);
+        }
+      } else {
+        state.savedIds = new Set(favIds);
+        persistSaved();
+      }
+      renderExplore();
+      renderRegions();
+      renderStatesPage();
+      renderSaved();
+      refreshDbStatusUI();
+    } catch {
+      // Fallback keeps in-memory / localStorage set active
     }
   }
 
@@ -1236,11 +1287,14 @@
   function toggleSave(id) {
     const craft = getCraftById(id);
     if (!craft) return;
+    const owner = activeDbOwner();
     if (state.savedIds.has(id)) {
       state.savedIds.delete(id);
+      if (db) db.removeFavorite(owner, id).then(refreshDbStatusUI).catch(() => {});
       showToast(`Removed ${craft.name}`);
     } else {
       state.savedIds.add(id);
+      if (db) db.addFavorite(owner, id).then(refreshDbStatusUI).catch(() => {});
       showToast(`Saved ${craft.name}`);
     }
     persistSaved();
@@ -1411,7 +1465,7 @@
     setAuthMessage('');
   }
 
-  function handleAuthSubmit(e) {
+  async function handleAuthSubmit(e) {
     e.preventDefault();
     const nameInput = document.getElementById('authName');
     const emailInput = document.getElementById('authEmail');
@@ -1433,11 +1487,25 @@
       return;
     }
 
-    const users = loadUsers();
-
     if (state.authMode === 'signup') {
-      const exists = users.some((u) => u.email === email);
-      if (exists) {
+      if (db) {
+        const existing = await db.getUserByEmail(email);
+        if (existing) {
+          setAuthMessage('An account with this email already exists. Please log in.');
+          return;
+        }
+        const created = await db.createUser({ name, email, password });
+        saveSession(created);
+        await syncFavoritesFromDB();
+        setAuthMessage('Account saved to database! Entering Handiva…', true);
+        showToast(`Welcome, ${created.name}`);
+        if (passwordInput) passwordInput.value = '';
+        setTimeout(() => dismissWelcome('home'), 450);
+        return;
+      }
+
+      const users = loadUsers();
+      if (users.some((u) => u.email === email)) {
         setAuthMessage('An account with this email already exists. Please log in.');
         return;
       }
@@ -1452,6 +1520,27 @@
       return;
     }
 
+    if (db) {
+      const result = await db.verifyUser(email, password);
+      if (!result.ok) {
+        setAuthMessage(
+          result.reason === 'not_found'
+            ? 'No account found for this email. Try signing up first.'
+            : 'Incorrect password. Please try again.'
+        );
+        if (result.reason === 'bad_password' && passwordInput) passwordInput.focus();
+        return;
+      }
+      saveSession(result.user);
+      await syncFavoritesFromDB();
+      setAuthMessage('Login successful! Synced with HandivaDB…', true);
+      showToast(`Welcome back, ${result.user.name}`);
+      if (passwordInput) passwordInput.value = '';
+      setTimeout(() => dismissWelcome('home'), 400);
+      return;
+    }
+
+    const users = loadUsers();
     const matched = users.find((u) => u.email === email);
     if (!matched) {
       setAuthMessage('No account found for this email. Try signing up first.');
@@ -1522,13 +1611,40 @@
 
     const accountActionBtn = document.getElementById('accountActionBtn');
     if (accountActionBtn) {
-      accountActionBtn.addEventListener('click', () => {
+      accountActionBtn.addEventListener('click', async () => {
         if (state.user) {
           saveSession(null);
+          await syncFavoritesFromDB();
           showToast('Signed out');
           showAuth('login');
         } else {
           showAuth('login');
+        }
+      });
+    }
+
+    // Export JSON database backup (Prompt 19)
+    const exportDbBtn = document.getElementById('exportDbBtn');
+    if (exportDbBtn) {
+      exportDbBtn.addEventListener('click', async () => {
+        if (!db) {
+          showToast('Database layer not available');
+          return;
+        }
+        try {
+          const snapshot = await db.exportSnapshot();
+          const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'handiva-database-backup.json';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+          showToast('Database backup exported');
+        } catch {
+          showToast('Could not export backup');
         }
       });
     }
@@ -1554,6 +1670,7 @@
       clearAllSavedBtn.addEventListener('click', () => {
         if (!state.savedIds.size) return;
         state.savedIds.clear();
+        if (db) db.clearFavorites(activeDbOwner()).then(refreshDbStatusUI).catch(() => {});
         persistSaved();
         renderExplore();
         renderRegions();
@@ -1881,6 +1998,21 @@
       dismissWelcome(initialHash, false);
     } else {
       showWelcome(false);
+    }
+
+    // Hydrate from IndexedDB database layer (Prompt 19)
+    if (db) {
+      db.init(window.HANDIVA_CRAFTS || [])
+        .then(async () => {
+          const storedCrafts = await db.getAllHandicrafts();
+          if (Array.isArray(storedCrafts) && storedCrafts.length) {
+            crafts = storedCrafts;
+          }
+          await syncFavoritesFromDB();
+        })
+        .catch(() => {
+          refreshDbStatusUI();
+        });
     }
   }
 

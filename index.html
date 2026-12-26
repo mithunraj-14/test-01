@@ -588,6 +588,34 @@
           <div class="profile-saved-list" id="profileSavedPreview"></div>
         </article>
 
+        <!-- Database Connection Status (Prompt 19) -->
+        <article class="guide-card db-status-card" id="dbStatusCard">
+          <div class="db-status-card__head">
+            <div>
+              <h3 class="preferences-card__title">Database storage</h3>
+              <p class="preferences-card__desc" id="dbEngineText">Connecting to HandivaDB…</p>
+            </div>
+            <span class="badge db-badge" id="dbStatusBadge">Connecting</span>
+          </div>
+          <div class="db-counts-row">
+            <div class="db-count-pill">
+              <strong id="dbUsersCount">0</strong>
+              <span>Users</span>
+            </div>
+            <div class="db-count-pill">
+              <strong id="dbCraftsCount">0</strong>
+              <span>Handicrafts</span>
+            </div>
+            <div class="db-count-pill">
+              <strong id="dbFavsCount">0</strong>
+              <span>Favourites</span>
+            </div>
+          </div>
+          <div class="db-actions">
+            <button type="button" class="btn btn--secondary" id="exportDbBtn">Export JSON Backup</button>
+          </div>
+        </article>
+
         <article class="guide-card preferences-card">
           <div>
             <h3 class="preferences-card__title">Appearance</h3>
@@ -692,6 +720,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="data.js"></script>
+  <script src="db.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
