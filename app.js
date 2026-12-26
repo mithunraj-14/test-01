@@ -13,6 +13,8 @@
   const crafts = window.HANDIVA_CRAFTS || [];
   const regions = window.HANDIVA_REGIONS || [];
   const categories = window.HANDIVA_CATEGORIES || [];
+  const popularIds = window.HANDIVA_POPULAR_IDS || [];
+  const featuredProducts = window.HANDIVA_FEATURED_PRODUCTS || [];
   const guide = window.HANDIVA_GUIDE || { giFacts: [], glossary: [], careTips: [] };
 
   const state = {
@@ -94,6 +96,14 @@
   function updateAccountUI() {
     const statusText = document.getElementById('accountStatusText');
     const actionBtn = document.getElementById('accountActionBtn');
+    const homeGreeting = document.getElementById('homeGreeting');
+
+    if (homeGreeting) {
+      homeGreeting.textContent = state.user && state.user.name
+        ? `Namaste, ${state.user.name.split(' ')[0]} · Living Heritage`
+        : 'Handiva Home · Living Heritage';
+    }
+
     if (!statusText || !actionBtn) return;
 
     if (state.user) {
@@ -300,13 +310,99 @@
         role="tab"
         aria-selected="${state.category === cat.id}"
         data-category="${escapeHtml(cat.id)}"
-      >${escapeHtml(cat.label)}</button>
+      >${cat.icon ? '<span class="pill__icon" aria-hidden="true">' + escapeHtml(cat.icon) + '</span>' : ''}<span>${escapeHtml(cat.label)}</span></button>
     `).join('');
   }
 
+  function renderPopularSection(showSections) {
+    const section = document.getElementById('popularSection');
+    const strip = document.getElementById('popularStrip');
+    if (!section || !strip) return;
+
+    section.hidden = !showSections;
+    if (!showSections) return;
+
+    const popularCrafts = popularIds
+      .map((id) => getCraftById(id))
+      .filter(Boolean);
+
+    strip.innerHTML = popularCrafts.map((craft, idx) => {
+      const isSaved = state.savedIds.has(craft.id);
+      return `
+        <article class="popular-card" data-open-craft="${escapeHtml(craft.id)}" tabindex="0" role="button" aria-label="View popular craft ${escapeHtml(craft.name)}">
+          <div class="popular-card__media" style="background: ${escapeHtml(craft.fallbackGradient)};">
+            <img src="${escapeHtml(craft.image)}" alt="${escapeHtml(craft.name)}" loading="lazy" onerror="this.style.opacity='0'" />
+            <span class="popular-card__rank">#${idx + 1} Popular</span>
+            <button
+              type="button"
+              class="save-btn ${isSaved ? 'is-saved' : ''}"
+              data-toggle-save="${escapeHtml(craft.id)}"
+              aria-label="${isSaved ? 'Remove' : 'Save'} ${escapeHtml(craft.name)}"
+              aria-pressed="${isSaved}"
+            >
+              ${ICON_HEART}
+            </button>
+          </div>
+          <div class="popular-card__body">
+            <span class="craft-card__region">${escapeHtml(craft.state)}</span>
+            <h3 class="popular-card__title">${escapeHtml(craft.name)}</h3>
+            <p class="popular-card__meta">${escapeHtml(craft.categoryLabel)} · ${escapeHtml(craft.cluster)}</p>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderFeaturedProducts(showSections) {
+    const section = document.getElementById('featuredProductsSection');
+    const grid = document.getElementById('featuredProductsGrid');
+    const countEl = document.getElementById('featuredProductCount');
+    if (!section || !grid) return;
+
+    section.hidden = !showSections;
+    if (!showSections) return;
+
+    if (countEl) {
+      countEl.textContent = `${featuredProducts.length} pieces`;
+    }
+
+    grid.innerHTML = featuredProducts.map((prod) => {
+      const isSaved = state.savedIds.has(prod.craftId);
+      return `
+        <article class="product-card" data-open-craft="${escapeHtml(prod.craftId)}" tabindex="0" role="button" aria-label="View featured product ${escapeHtml(prod.name)}">
+          <div class="product-card__media" style="background: ${escapeHtml(prod.fallbackGradient)};">
+            <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" loading="lazy" onerror="this.style.opacity='0'" />
+            <span class="badge badge--gi product-card__tag">${escapeHtml(prod.tag)}</span>
+            <button
+              type="button"
+              class="save-btn ${isSaved ? 'is-saved' : ''}"
+              data-toggle-save="${escapeHtml(prod.craftId)}"
+              aria-label="${isSaved ? 'Remove' : 'Save'} ${escapeHtml(prod.name)}"
+              aria-pressed="${isSaved}"
+            >
+              ${ICON_HEART}
+            </button>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__artisan">${escapeHtml(prod.artisan)}</span>
+            <h3 class="product-card__title">${escapeHtml(prod.name)}</h3>
+            <p class="product-card__state">${escapeHtml(prod.state)}</p>
+            <div class="product-card__foot">
+              <span class="product-card__price">${escapeHtml(prod.price)}</span>
+              <span class="product-card__rating">★ ${escapeHtml(prod.rating)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
   function renderExplore() {
+    const isFiltering = Boolean(state.search.trim()) || state.category !== 'all' || state.giOnly;
     renderHero();
     renderCategoryPills();
+    renderPopularSection(!isFiltering);
+    renderFeaturedProducts(!isFiltering);
 
     const filtered = getFilteredCrafts();
     const grid = document.getElementById('craftGrid');
@@ -913,6 +1009,15 @@
     const exploreFromSaved = document.getElementById('exploreFromSavedBtn');
     if (exploreFromSaved) {
       exploreFromSaved.addEventListener('click', () => switchTab('explore'));
+    }
+
+    // See all popular crafts smooth scroll
+    const seeAllPopularBtn = document.getElementById('seeAllPopularBtn');
+    if (seeAllPopularBtn) {
+      seeAllPopularBtn.addEventListener('click', () => {
+        const allHead = document.getElementById('allCraftsHead');
+        if (allHead) allHead.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
 
     // Search input

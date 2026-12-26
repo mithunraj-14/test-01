@@ -61,13 +61,102 @@ window.HANDIVA_REGIONS = [
 ];
 
 window.HANDIVA_CATEGORIES = [
-  { id: 'all', label: 'All Crafts' },
-  { id: 'textiles', label: 'Textiles' },
-  { id: 'pottery', label: 'Pottery' },
-  { id: 'metalwork', label: 'Metalwork' },
-  { id: 'woodwork', label: 'Woodwork' },
-  { id: 'painting', label: 'Painting' },
-  { id: 'bamboo', label: 'Bamboo' }
+  { id: 'all', label: 'All Crafts', icon: '✦' },
+  { id: 'textiles', label: 'Textiles', icon: '🧵' },
+  { id: 'pottery', label: 'Pottery', icon: '🏺' },
+  { id: 'metalwork', label: 'Metalwork', icon: '🪔' },
+  { id: 'woodwork', label: 'Woodwork', icon: '🪆' },
+  { id: 'painting', label: 'Painting', icon: '🎨' },
+  { id: 'bamboo', label: 'Bamboo', icon: '🧺' }
+];
+
+window.HANDIVA_POPULAR_IDS = [
+  'banarasi-silk',
+  'jaipur-blue-pottery',
+  'madhubani-painting',
+  'channapatna-toys',
+  'kashmiri-pashmina'
+];
+
+window.HANDIVA_FEATURED_PRODUCTS = [
+  {
+    id: 'prod-banarasi-stole',
+    craftId: 'banarasi-silk',
+    name: 'Handloom Banarasi Zari Stole',
+    artisan: 'Varanasi Loom Collective',
+    state: 'Uttar Pradesh',
+    price: '₹4,800',
+    rating: '4.9',
+    tag: 'Bestseller',
+    category: 'textiles',
+    image: 'assets/banarasi.jpg',
+    fallbackGradient: 'linear-gradient(135deg, #7B1E28 0%, #B84A2D 55%, #C6922D 100%)'
+  },
+  {
+    id: 'prod-blue-pottery-vase',
+    craftId: 'jaipur-blue-pottery',
+    name: 'Cobalt Floral Quartz Vase Pair',
+    artisan: 'Kot Jewar Pottery Studio',
+    state: 'Rajasthan',
+    price: '₹1,650',
+    rating: '4.8',
+    tag: 'GI Craft',
+    category: 'pottery',
+    image: 'assets/blue-pottery.jpg',
+    fallbackGradient: 'linear-gradient(135deg, #1B4965 0%, #2C7DA0 55%, #E7F0F4 100%)'
+  },
+  {
+    id: 'prod-dhokra-lamp',
+    craftId: 'dhokra-brass',
+    name: 'Lost-Wax Dhokra Deer Oil Lamp',
+    artisan: 'Bastar Shilpkar Guild',
+    state: 'Chhattisgarh',
+    price: '₹2,200',
+    rating: '4.9',
+    tag: 'One of a Kind',
+    category: 'metalwork',
+    image: 'assets/dhokra.jpg',
+    fallbackGradient: 'linear-gradient(135deg, #4F3A1D 0%, #8C6226 55%, #D9B467 100%)'
+  },
+  {
+    id: 'prod-channapatna-set',
+    craftId: 'channapatna-toys',
+    name: 'Natural Lac Wooden Toy Set',
+    artisan: 'Toy Town Artisans',
+    state: 'Karnataka',
+    price: '₹890',
+    rating: '4.8',
+    tag: 'Eco Safe',
+    category: 'woodwork',
+    image: 'assets/channapatna.jpg',
+    fallbackGradient: 'linear-gradient(135deg, #B84A2D 0%, #D98A2B 55%, #3B7A57 100%)'
+  },
+  {
+    id: 'prod-ajrakh-dupatta',
+    craftId: 'kutch-ajrakh',
+    name: 'Indigo & Madder Ajrakh Stole',
+    artisan: 'Ajrakhpur Khatri Printers',
+    state: 'Gujarat',
+    price: '₹2,450',
+    rating: '4.9',
+    tag: 'Natural Dye',
+    category: 'textiles',
+    image: 'assets/ajrakh.jpg',
+    fallbackGradient: 'linear-gradient(135deg, #1B3B5F 0%, #8E3B2E 58%, #E6D3BC 100%)'
+  },
+  {
+    id: 'prod-madhubani-print',
+    craftId: 'madhubani-painting',
+    name: 'Mithila Peacock & Lotus Artwork',
+    artisan: 'Jitwarpur Folk Artists',
+    state: 'Bihar',
+    price: '₹1,950',
+    rating: '4.9',
+    tag: 'Hand-Painted',
+    category: 'painting',
+    image: 'assets/madhubani.jpg',
+    fallbackGradient: 'linear-gradient(135deg, #8A2D1E 0%, #D49A2A 55%, #2D5A43 100%)'
+  }
 ];
 
 window.HANDIVA_CRAFTS = [

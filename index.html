@@ -194,7 +194,7 @@
 
         <!-- Desktop Navigation -->
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <button type="button" class="nav-link is-active" data-tab="explore">Explore</button>
+          <button type="button" class="nav-link is-active" data-tab="explore">Home</button>
           <button type="button" class="nav-link" data-tab="regions">Regions</button>
           <button type="button" class="nav-link" data-tab="saved">
             Saved <span class="count-pill" id="desktopSavedCount" hidden>0</span>
@@ -218,14 +218,14 @@
 
     <!-- Main Content -->
     <main class="main-content" id="mainContent">
-      <!-- EXPLORE VIEW -->
-      <section class="view is-active" id="view-explore" aria-label="Explore handicrafts">
+      <!-- HOME / EXPLORE VIEW (Prompt 4) -->
+      <section class="view is-active" id="view-explore" aria-label="Home — discover handicrafts">
         <div class="intro-row">
           <div>
-            <p class="eyebrow">Living Heritage · 12 Traditions</p>
+            <p class="eyebrow" id="homeGreeting">Handiva Home · Living Heritage</p>
             <h1 class="page-title">Discover India’s timeless craft clusters</h1>
           </div>
-          <p class="intro-copy">Handwoven silks, earth-fired pottery, folk paintings, and heirloom metalwork curated from six regions.</p>
+          <p class="intro-copy">Search regional traditions, browse categories, and explore popular handicrafts and featured pieces.</p>
         </div>
 
         <!-- Search & Filter Bar -->
@@ -251,17 +251,47 @@
           </button>
         </div>
 
-        <!-- Featured Spotlight Hero -->
-        <article class="hero-card" id="heroSpotlight" aria-label="Featured handicraft"></article>
-
-        <!-- Category Pills -->
-        <div class="section-head">
-          <h2 class="section-title">Browse by craft</h2>
-          <span class="result-count" id="resultCount">12 crafts</span>
+        <!-- Categories -->
+        <div class="section-head section-head--tight">
+          <h2 class="section-title">Categories</h2>
+          <span class="result-count">6 craft forms</span>
         </div>
         <div class="pill-strip" id="categoryPills" role="tablist" aria-label="Craft categories"></div>
 
-        <!-- Craft Grid -->
+        <!-- Featured Spotlight Hero -->
+        <article class="hero-card" id="heroSpotlight" aria-label="Featured handicraft"></article>
+
+        <!-- Popular Handicrafts -->
+        <div class="home-section" id="popularSection">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Popular handicrafts</h2>
+              <p class="section-subtitle">Most loved regional traditions across India</p>
+            </div>
+            <button type="button" class="text-link-btn" id="seeAllPopularBtn">See all →</button>
+          </div>
+          <div class="popular-strip" id="popularStrip" aria-label="Popular handicrafts"></div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="home-section" id="featuredProductsSection">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Featured products</h2>
+              <p class="section-subtitle">Handpicked artisan pieces to explore</p>
+            </div>
+            <span class="result-count" id="featuredProductCount">6 pieces</span>
+          </div>
+          <div class="product-grid" id="featuredProductsGrid"></div>
+        </div>
+
+        <!-- Browse All Grid -->
+        <div class="section-head" id="allCraftsHead">
+          <div>
+            <h2 class="section-title">All regional crafts</h2>
+          </div>
+          <span class="result-count" id="resultCount">12 crafts</span>
+        </div>
         <div class="craft-grid" id="craftGrid" aria-live="polite"></div>
 
         <!-- Empty Search State -->
@@ -417,10 +447,10 @@
     <nav class="bottom-nav" aria-label="Mobile navigation">
       <button type="button" class="bottom-nav__item is-active" data-tab="explore" aria-current="page">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          <path d="M3 10.5 12 3l9 7.5"/>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
         </svg>
-        <span>Explore</span>
+        <span>Home</span>
       </button>
       <button type="button" class="bottom-nav__item" data-tab="regions">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
