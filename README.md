@@ -161,6 +161,13 @@ Open `http://localhost:8080` in your browser (or open via your phone on the same
 ### Option 2 — Direct File Open
 Double-click `index.html` in any modern browser. If your browser restricts IndexedDB on `file://`, Handiva automatically falls back to `localStorage`.
 
+### Option 3 — Android APK
+A signed, installable Android APK wrapping the full offline Handiva web app is included in the repository:
+
+- **Download:** [Handiva.apk](Handiva.apk) (`11.1 MB`, package `com.handiva.app`, v`1.0.0`)
+- **Compatibility:** Android 7.0 (API 24) and above
+- **Install:** Copy `Handiva.apk` to your Android device and open it (allow **Install unknown apps** if prompted).
+
 ---
 
 ## Build Progression (All 20 Prompts)
