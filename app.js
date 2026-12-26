@@ -22,7 +22,8 @@
     savedIds: loadSaved(),
     theme: loadTheme(),
     openCraftId: null,
-    detailTab: 'story'
+    detailTab: 'story',
+    welcomeVisible: true
   };
 
   let toastTimer = null;
@@ -603,20 +604,49 @@
     }
   }
 
+  // ---------- Welcome Screen ----------
+  function showWelcome(updateHash = true) {
+    const screen = document.getElementById('welcomeScreen');
+    if (!screen) return;
+    state.welcomeVisible = true;
+    screen.classList.remove('is-hidden');
+    screen.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (updateHash && location.hash !== '#welcome') {
+      history.replaceState(null, '', '#welcome');
+    }
+  }
+
+  function dismissWelcome(targetTab = 'explore', updateHash = true) {
+    const screen = document.getElementById('welcomeScreen');
+    if (!screen) return;
+    state.welcomeVisible = false;
+    screen.classList.add('is-hidden');
+    screen.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = state.openCraftId ? 'hidden' : '';
+    switchTab(targetTab, updateHash);
+  }
+
   // ---------- Event Wiring ----------
   function bindEvents() {
+    // Get Started button on welcome page
+    const getStartedBtn = document.getElementById('getStartedBtn');
+    if (getStartedBtn) {
+      getStartedBtn.addEventListener('click', () => dismissWelcome('explore'));
+    }
+
     // Theme toggle buttons
     const themeToggle = document.getElementById('themeToggle');
     const guideThemeBtn = document.getElementById('guideThemeBtn');
     if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
     if (guideThemeBtn) guideThemeBtn.addEventListener('click', toggleTheme);
 
-    // Home brand link
+    // Home brand link (reopens welcome page cleanly)
     const brandHome = document.getElementById('brandHome');
     if (brandHome) {
       brandHome.addEventListener('click', (e) => {
         e.preventDefault();
-        switchTab('explore');
+        showWelcome();
       });
     }
 
@@ -758,7 +788,11 @@
     // Sync with browser hash navigation
     window.addEventListener('hashchange', () => {
       const hash = location.hash.replace('#', '');
-      if (hash) switchTab(hash, false);
+      if (hash === 'welcome' || !hash) {
+        showWelcome(false);
+      } else {
+        dismissWelcome(hash, false);
+      }
     });
   }
 
@@ -772,7 +806,11 @@
     bindEvents();
 
     const initialHash = location.hash.replace('#', '');
-    if (initialHash) switchTab(initialHash, false);
+    if (['explore', 'regions', 'saved', 'guide'].includes(initialHash)) {
+      dismissWelcome(initialHash, false);
+    } else {
+      showWelcome(false);
+    }
   }
 
   if (document.readyState === 'loading') {
