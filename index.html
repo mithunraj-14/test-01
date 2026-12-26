@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Handiva — A simple, modern guide for exploring Indian regional handicrafts, GI-tagged traditions, and living artisan stories." />
+  <meta name="theme-color" content="#B84A2D" />
+  <title>Handiva — Indian Regional Handicrafts</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar" id="topBar">
+      <div class="top-bar__inner">
+        <a href="#explore" class="brand" id="brandHome" aria-label="Handiva home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="28" height="28">
+              <rect width="40" height="40" rx="11" fill="currentColor"/>
+              <path d="M20 7 L30 20 L20 33 L10 20 Z" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M20 12 L25.5 20 L20 28 L14.5 20 Z" fill="#E8C06A"/>
+              <circle cx="20" cy="20" r="2.6" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Handiva</span>
+            <span class="brand__tagline">Indian Craft Atlas</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-link is-active" data-tab="explore">Explore</button>
+          <button type="button" class="nav-link" data-tab="regions">Regions</button>
+          <button type="button" class="nav-link" data-tab="saved">
+            Saved <span class="count-pill" id="desktopSavedCount" hidden>0</span>
+          </button>
+          <button type="button" class="nav-link" data-tab="guide">Craft Guide</button>
+        </nav>
+
+        <div class="top-bar__actions">
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle light or dark mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- EXPLORE VIEW -->
+      <section class="view is-active" id="view-explore" aria-label="Explore handicrafts">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Living Heritage · 12 Traditions</p>
+            <h1 class="page-title">Discover India’s timeless craft clusters</h1>
+          </div>
+          <p class="intro-copy">Handwoven silks, earth-fired pottery, folk paintings, and heirloom metalwork curated from six regions.</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="search-wrap">
+          <div class="search-field">
+            <svg class="search-field__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-field__input"
+              placeholder="Search craft, state, or material..."
+              aria-label="Search handicrafts"
+              autocomplete="off"
+            />
+            <button type="button" class="search-field__clear" id="clearSearchBtn" aria-label="Clear search" hidden>×</button>
+          </div>
+          <button type="button" class="gi-filter-btn" id="giOnlyBtn" aria-pressed="false" title="Show only GI-tagged crafts">
+            <span class="gi-dot" aria-hidden="true"></span>
+            GI Only
+          </button>
+        </div>
+
+        <!-- Featured Spotlight Hero -->
+        <article class="hero-card" id="heroSpotlight" aria-label="Featured handicraft"></article>
+
+        <!-- Category Pills -->
+        <div class="section-head">
+          <h2 class="section-title">Browse by craft</h2>
+          <span class="result-count" id="resultCount">12 crafts</span>
+        </div>
+        <div class="pill-strip" id="categoryPills" role="tablist" aria-label="Craft categories"></div>
+
+        <!-- Craft Grid -->
+        <div class="craft-grid" id="craftGrid" aria-live="polite"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="exploreEmpty" hidden>
+          <div class="empty-state__icon" aria-hidden="true">✦</div>
+          <h3>No matching crafts found</h3>
+          <p>Try searching for “silk”, “Rajasthan”, “pottery”, or clear your active filters.</p>
+          <button type="button" class="btn btn--primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- REGIONS VIEW -->
+      <section class="view" id="view-regions" aria-label="Explore by region">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Atlas of India</p>
+            <h1 class="page-title">Explore by region</h1>
+          </div>
+          <p class="intro-copy">Tap a region to discover local materials, master clusters, and signature crafts.</p>
+        </div>
+
+        <div class="regions-layout">
+          <!-- Interactive Stylized Region Map -->
+          <div class="region-map-card">
+            <div class="region-map-card__top">
+              <span class="region-map-card__label">Select a region</span>
+              <span class="region-map-card__hint">6 craft zones</span>
+            </div>
+            <div class="india-map-wrap" id="indiaRegionMap" aria-label="Interactive regional map of India">
+              <svg viewBox="0 0 360 390" class="india-map" role="img" aria-label="Stylized regional clusters of India">
+                <!-- Subtle decorative grid halo -->
+                <circle cx="180" cy="195" r="168" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 6"/>
+                <!-- Region Nodes: crisp geometric regional map -->
+                <!-- North -->
+                <path class="map-zone" data-region="north"
+                  d="M118 28 L166 18 L206 42 L212 96 L186 128 L128 124 L108 92 Z" />
+                <text x="160" y="76" class="map-label" data-region="north">North</text>
+                <text x="160" y="92" class="map-sublabel" data-region="north">2 crafts</text>
+
+                <!-- West -->
+                <path class="map-zone" data-region="west"
+                  d="M52 134 L126 126 L138 188 L120 250 L82 232 L64 196 L38 176 Z" />
+                <text x="90" y="182" class="map-label" data-region="west">West</text>
+                <text x="90" y="198" class="map-sublabel" data-region="west">2 crafts</text>
+
+                <!-- Central -->
+                <path class="map-zone" data-region="central"
+                  d="M132 132 L198 134 L216 190 L194 234 L136 226 L138 188 Z" />
+                <text x="172" y="180" class="map-label" data-region="central">Central</text>
+                <text x="172" y="196" class="map-sublabel" data-region="central">1 craft</text>
+
+                <!-- East -->
+                <path class="map-zone" data-region="east"
+                  d="M202 132 L254 134 L268 182 L240 236 L200 228 L220 186 Z" />
+                <text x="234" y="178" class="map-label" data-region="east">East</text>
+                <text x="234" y="194" class="map-sublabel" data-region="east">2 crafts</text>
+
+                <!-- Northeast -->
+                <path class="map-zone" data-region="northeast"
+                  d="M266 116 L326 108 L342 146 L316 196 L282 190 L264 148 Z" />
+                <text x="302" y="148" class="map-label" data-region="northeast">North-</text>
+                <text x="302" y="162" class="map-label" data-region="northeast">east</text>
+                <text x="302" y="177" class="map-sublabel" data-region="northeast">2 crafts</text>
+
+                <!-- South -->
+                <path class="map-zone" data-region="south"
+                  d="M124 232 L222 238 L208 308 L170 368 L138 334 L120 278 Z" />
+                <text x="170" y="294" class="map-label" data-region="south">South</text>
+                <text x="170" y="310" class="map-sublabel" data-region="south">3 crafts</text>
+              </svg>
+            </div>
+            <div class="region-chip-row" id="regionChips"></div>
+          </div>
+
+          <!-- Active Region Panel -->
+          <div class="region-panel">
+            <div class="region-summary" id="regionSummary"></div>
+            <div class="craft-grid craft-grid--compact" id="regionCraftGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED VIEW -->
+      <section class="view" id="view-saved" aria-label="Saved crafts">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Personal Collection</p>
+            <h1 class="page-title">Saved handicrafts</h1>
+          </div>
+          <p class="intro-copy">Keep your favorite regional crafts together — stored privately on your device, even offline.</p>
+        </div>
+
+        <div class="saved-stats" id="savedStats" hidden></div>
+        <div class="craft-grid" id="savedGrid"></div>
+
+        <div class="empty-state" id="savedEmpty">
+          <div class="empty-state__icon" aria-hidden="true">♡</div>
+          <h3>Your craft board is empty</h3>
+          <p>Tap the heart icon on any handicraft to bookmark it for future travel, study, or inspiration.</p>
+          <button type="button" class="btn btn--primary" id="exploreFromSavedBtn">Explore Crafts</button>
+        </div>
+      </section>
+
+      <!-- GUIDE VIEW -->
+      <section class="view" id="view-guide" aria-label="Craft guide and preferences">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Field Notes</p>
+            <h1 class="page-title">Handicraft guide</h1>
+          </div>
+          <p class="intro-copy">Quick reference for understanding GI tags, traditional techniques, and caring for handmade work.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card guide-card--accent">
+            <p class="eyebrow">Authenticity</p>
+            <h2 class="guide-card__title">Understanding GI Tags</h2>
+            <div class="guide-facts" id="giFactsList"></div>
+          </article>
+
+          <article class="guide-card">
+            <p class="eyebrow">Care Essentials</p>
+            <h2 class="guide-card__title">Preserve handmade pieces</h2>
+            <div class="care-grid" id="careTipsList"></div>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top: 28px;">
+          <h2 class="section-title">Craft glossary</h2>
+          <span class="result-count">6 key terms</span>
+        </div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+
+        <article class="guide-card preferences-card">
+          <div>
+            <h3 class="preferences-card__title">Appearance</h3>
+            <p class="preferences-card__desc">Switch between warm ivory daylight mode and smoked walnut dark mode.</p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="guideThemeBtn">Toggle Theme</button>
+        </article>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bottom-nav__item is-active" data-tab="explore" aria-current="page">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-tab="regions">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+          <line x1="9" y1="3" x2="9" y2="18"/>
+          <line x1="15" y1="6" x2="15" y2="21"/>
+        </svg>
+        <span>Regions</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-tab="saved">
+        <span class="bottom-nav__icon-wrap">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="nav-badge" id="mobileSavedBadge" hidden>0</span>
+        </span>
+        <span>Saved</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-tab="guide">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Guide</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Craft Detail Slide-Up Sheet / Dialog -->
+  <div class="detail-overlay" id="detailOverlay" hidden aria-hidden="true">
+    <div class="detail-backdrop" id="detailBackdrop"></div>
+    <article class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" id="detailSheet">
+      <div class="detail-sheet__handle" aria-hidden="true"></div>
+      <div class="detail-content" id="detailContent"></div>
+    </article>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Ignore separate cloned template folder
+Common-Template/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,18 @@
+{
+  "name": "Handiva — Indian Regional Handicrafts",
+  "short_name": "Handiva",
+  "description": "Explore India's living heritage of regional handicrafts, artisan clusters, GI-tagged traditions, and timeless craft stories.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#B84A2D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

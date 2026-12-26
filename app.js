@@ -1,0 +1,783 @@
+/**
+ * Handiva — Client-Side App Logic
+ * Offline-first Indian regional handicrafts explorer.
+ */
+(function () {
+  'use strict';
+
+  const STORAGE_SAVED = 'handiva_saved_v1';
+  const STORAGE_THEME = 'handiva_theme_v1';
+
+  const crafts = window.HANDIVA_CRAFTS || [];
+  const regions = window.HANDIVA_REGIONS || [];
+  const categories = window.HANDIVA_CATEGORIES || [];
+  const guide = window.HANDIVA_GUIDE || { giFacts: [], glossary: [], careTips: [] };
+
+  const state = {
+    activeTab: 'explore',
+    category: 'all',
+    search: '',
+    giOnly: false,
+    activeRegion: 'north',
+    savedIds: loadSaved(),
+    theme: loadTheme(),
+    openCraftId: null,
+    detailTab: 'story'
+  };
+
+  let toastTimer = null;
+
+  // ---------- Storage helpers ----------
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_SAVED);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function persistSaved() {
+    try {
+      localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.savedIds]));
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  function loadTheme() {
+    try {
+      const stored = localStorage.getItem(STORAGE_THEME);
+      if (stored === 'light' || stored === 'dark') return stored;
+    } catch {
+      // Ignore
+    }
+    return 'light';
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#151210' : '#B84A2D');
+    }
+    try {
+      localStorage.setItem(STORAGE_THEME, theme);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function toggleTheme() {
+    const next = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+  }
+
+  // ---------- Safe HTML helper ----------
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2200);
+  }
+
+  // ---------- SVG Icons ----------
+  const ICON_HEART = `
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>`;
+
+  const ICON_CLOSE = `
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>`;
+
+  const ICON_SHARE = `
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+    </svg>`;
+
+  const ICON_PIN = `
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>`;
+
+  // ---------- Filtering & Lookups ----------
+  function getCraftById(id) {
+    return crafts.find((c) => c.id === id) || null;
+  }
+
+  function getFeaturedCraft() {
+    const featured = crafts.filter((c) => c.featured);
+    if (!featured.length) return crafts[0] || null;
+    const dayIndex = new Date().getDate() % featured.length;
+    return featured[dayIndex];
+  }
+
+  function getFilteredCrafts() {
+    const q = state.search.trim().toLowerCase();
+    return crafts.filter((craft) => {
+      if (state.category !== 'all' && craft.category !== state.category) return false;
+      if (state.giOnly && !craft.giTag) return false;
+      if (!q) return true;
+      const haystack = [
+        craft.name,
+        craft.subtitle,
+        craft.categoryLabel,
+        craft.regionLabel,
+        craft.state,
+        craft.cluster,
+        craft.materials,
+        ...(craft.motifs || [])
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
+  // ---------- Card Template ----------
+  function renderCraftCard(craft) {
+    const isSaved = state.savedIds.has(craft.id);
+    return `
+      <article class="craft-card" data-open-craft="${escapeHtml(craft.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(craft.name)}">
+        <div class="craft-card__media" style="background: ${escapeHtml(craft.fallbackGradient)};">
+          <img
+            src="${escapeHtml(craft.image)}"
+            alt="${escapeHtml(craft.name)} from ${escapeHtml(craft.cluster)}, ${escapeHtml(craft.state)}"
+            loading="lazy"
+            onerror="this.style.opacity='0'"
+          />
+          <button
+            type="button"
+            class="save-btn ${isSaved ? 'is-saved' : ''}"
+            data-toggle-save="${escapeHtml(craft.id)}"
+            aria-label="${isSaved ? 'Remove' : 'Save'} ${escapeHtml(craft.name)}"
+            aria-pressed="${isSaved}"
+          >
+            ${ICON_HEART}
+          </button>
+          ${craft.giTag ? '<span class="badge badge--gi craft-card__gi">GI Tagged</span>' : ''}
+        </div>
+        <div class="craft-card__body">
+          <span class="craft-card__region">${escapeHtml(craft.regionLabel)}</span>
+          <h3 class="craft-card__title">${escapeHtml(craft.name)}</h3>
+          <p class="craft-card__location">${ICON_PIN}<span>${escapeHtml(craft.cluster)}, ${escapeHtml(craft.state)}</span></p>
+          <div class="craft-card__footer">
+            <span class="craft-card__price">${escapeHtml(craft.priceRange)}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  // ---------- Render Functions ----------
+  function renderHero() {
+    const heroEl = document.getElementById('heroSpotlight');
+    if (!heroEl) return;
+
+    const showHero = !state.search.trim() && state.category === 'all' && !state.giOnly;
+    heroEl.hidden = !showHero;
+    if (!showHero) return;
+
+    const craft = getFeaturedCraft();
+    if (!craft) return;
+
+    heroEl.innerHTML = `
+      <div class="hero-card__media" style="background: ${escapeHtml(craft.fallbackGradient)};">
+        <img
+          src="${escapeHtml(craft.image)}"
+          alt="${escapeHtml(craft.name)} featured handicraft"
+          onerror="this.style.opacity='0'"
+        />
+        <div class="hero-card__badges">
+          <span class="badge badge--dark">Featured Craft</span>
+          ${craft.giTag ? '<span class="badge badge--gi">GI · ' + escapeHtml(craft.giYear) + '</span>' : ''}
+        </div>
+      </div>
+      <div class="hero-card__body">
+        <span class="hero-card__meta">${escapeHtml(craft.regionLabel)} · ${escapeHtml(craft.state)}</span>
+        <h2 class="hero-card__title">${escapeHtml(craft.name)}</h2>
+        <p class="hero-card__subtitle">${escapeHtml(craft.subtitle)}. Crafted in ${escapeHtml(craft.cluster)} using ${escapeHtml(craft.materials.toLowerCase())}.</p>
+        <div class="hero-card__footer">
+          <span class="hero-card__cta">Explore craft story →</span>
+          <span class="hero-card__cluster">${escapeHtml(craft.craftTime)}</span>
+        </div>
+      </div>
+    `;
+    heroEl.setAttribute('data-open-craft', craft.id);
+    heroEl.setAttribute('tabindex', '0');
+    heroEl.setAttribute('role', 'button');
+  }
+
+  function renderCategoryPills() {
+    const container = document.getElementById('categoryPills');
+    if (!container) return;
+    container.innerHTML = categories.map((cat) => `
+      <button
+        type="button"
+        class="pill ${state.category === cat.id ? 'is-active' : ''}"
+        role="tab"
+        aria-selected="${state.category === cat.id}"
+        data-category="${escapeHtml(cat.id)}"
+      >${escapeHtml(cat.label)}</button>
+    `).join('');
+  }
+
+  function renderExplore() {
+    renderHero();
+    renderCategoryPills();
+
+    const filtered = getFilteredCrafts();
+    const grid = document.getElementById('craftGrid');
+    const empty = document.getElementById('exploreEmpty');
+    const count = document.getElementById('resultCount');
+
+    if (count) {
+      count.textContent = `${filtered.length} ${filtered.length === 1 ? 'craft' : 'crafts'}`;
+    }
+
+    if (grid && empty) {
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+        grid.innerHTML = filtered.map(renderCraftCard).join('');
+      }
+    }
+  }
+
+  function renderRegions() {
+    const region = regions.find((r) => r.id === state.activeRegion) || regions[0];
+    if (!region) return;
+
+    // Highlight SVG map zones & labels
+    document.querySelectorAll('.map-zone, .map-label, .map-sublabel').forEach((el) => {
+      const isMatch = el.getAttribute('data-region') === region.id;
+      el.classList.toggle('is-active', isMatch);
+    });
+
+    // Region chips
+    const chipsWrap = document.getElementById('regionChips');
+    if (chipsWrap) {
+      chipsWrap.innerHTML = regions.map((r) => `
+        <button
+          type="button"
+          class="region-chip ${r.id === region.id ? 'is-active' : ''}"
+          data-select-region="${escapeHtml(r.id)}"
+        >${escapeHtml(r.name)}</button>
+      `).join('');
+    }
+
+    // Region summary
+    const summaryEl = document.getElementById('regionSummary');
+    const regionCrafts = crafts.filter((c) => c.region === region.id);
+    if (summaryEl) {
+      summaryEl.innerHTML = `
+        <p class="eyebrow">${escapeHtml(region.tagline)}</p>
+        <h2 class="region-summary__title">${escapeHtml(region.label)}</h2>
+        <p class="region-summary__states">${escapeHtml(region.states)}</p>
+        <p class="region-summary__desc">${escapeHtml(region.description)}</p>
+      `;
+    }
+
+    // Region craft list
+    const grid = document.getElementById('regionCraftGrid');
+    if (grid) {
+      grid.innerHTML = regionCrafts.map(renderCraftCard).join('');
+    }
+  }
+
+  function renderSaved() {
+    const savedCrafts = crafts.filter((c) => state.savedIds.has(c.id));
+    const count = savedCrafts.length;
+
+    // Update nav badges
+    const desktopBadge = document.getElementById('desktopSavedCount');
+    const mobileBadge = document.getElementById('mobileSavedBadge');
+    if (desktopBadge) {
+      desktopBadge.textContent = String(count);
+      desktopBadge.hidden = count === 0;
+    }
+    if (mobileBadge) {
+      mobileBadge.textContent = String(count);
+      mobileBadge.hidden = count === 0;
+    }
+
+    const statsEl = document.getElementById('savedStats');
+    const gridEl = document.getElementById('savedGrid');
+    const emptyEl = document.getElementById('savedEmpty');
+
+    if (!statsEl || !gridEl || !emptyEl) return;
+
+    if (count === 0) {
+      statsEl.hidden = true;
+      gridEl.innerHTML = '';
+      emptyEl.hidden = false;
+      return;
+    }
+
+    const uniqueRegions = new Set(savedCrafts.map((c) => c.region)).size;
+    const giCount = savedCrafts.filter((c) => c.giTag).length;
+
+    statsEl.hidden = false;
+    statsEl.innerHTML = `
+      <div class="stat-tile">
+        <span class="stat-tile__value">${count}</span>
+        <span class="stat-tile__label">Saved</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-tile__value">${uniqueRegions}</span>
+        <span class="stat-tile__label">Regions</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-tile__value">${giCount}</span>
+        <span class="stat-tile__label">GI Tagged</span>
+      </div>
+    `;
+
+    emptyEl.hidden = true;
+    gridEl.innerHTML = savedCrafts.map(renderCraftCard).join('');
+  }
+
+  function renderGuide() {
+    const giEl = document.getElementById('giFactsList');
+    const careEl = document.getElementById('careTipsList');
+    const glossaryEl = document.getElementById('glossaryGrid');
+
+    if (giEl) {
+      giEl.innerHTML = guide.giFacts.map((fact) => `
+        <div class="guide-fact">
+          <h3>${escapeHtml(fact.title)}</h3>
+          <p>${escapeHtml(fact.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    if (careEl) {
+      careEl.innerHTML = guide.careTips.map((tip) => `
+        <div class="care-item">
+          <span class="care-item__icon" aria-hidden="true">${escapeHtml(tip.icon)}</span>
+          <div>
+            <h3>${escapeHtml(tip.title)}</h3>
+            <p>${escapeHtml(tip.text)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (glossaryEl) {
+      glossaryEl.innerHTML = guide.glossary.map((item) => `
+        <article class="glossary-card">
+          <div class="glossary-card__head">
+            <h3 class="glossary-card__term">${escapeHtml(item.term)}</h3>
+            <span class="glossary-card__origin">${escapeHtml(item.origin)}</span>
+          </div>
+          <p>${escapeHtml(item.definition)}</p>
+        </article>
+      `).join('');
+    }
+  }
+
+  // ---------- Craft Detail Sheet ----------
+  function renderDetailSheet() {
+    const overlay = document.getElementById('detailOverlay');
+    const content = document.getElementById('detailContent');
+    const sheet = document.getElementById('detailSheet');
+    if (!overlay || !content || !sheet) return;
+
+    const craft = getCraftById(state.openCraftId);
+    if (!craft) {
+      overlay.hidden = true;
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      return;
+    }
+
+    const isSaved = state.savedIds.has(craft.id);
+    const currentIndex = crafts.findIndex((c) => c.id === craft.id);
+    const nextCraft = crafts[(currentIndex + 1) % crafts.length];
+
+    let panelHtml = '';
+    if (state.detailTab === 'story') {
+      panelHtml = `
+        <p>${escapeHtml(craft.story)}</p>
+        <div class="note-box">
+          <h4>Artisan Cluster</h4>
+          <p>${escapeHtml(craft.artisanNote)}</p>
+        </div>
+        <div style="margin-top: 12px;">
+          <span class="fact-box__label">Signature Motifs</span>
+          <div class="motif-wrap">
+            ${(craft.motifs || []).map((m) => `<span class="motif-chip">${escapeHtml(m)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (state.detailTab === 'process') {
+      panelHtml = `
+        <ol class="process-list">
+          ${(craft.process || []).map((step, idx) => `
+            <li class="process-step">
+              <span class="process-step__num">${idx + 1}</span>
+              <div>
+                <h4>${escapeHtml(step.title)}</h4>
+                <p>${escapeHtml(step.detail)}</p>
+              </div>
+            </li>
+          `).join('')}
+        </ol>
+      `;
+    } else {
+      panelHtml = `
+        <div class="note-box note-box--gold">
+          <h4>How to Spot Authenticity</h4>
+          <p>${escapeHtml(craft.authenticity)}</p>
+        </div>
+        <div class="note-box">
+          <h4>Care & Preservation</h4>
+          <p>${escapeHtml(craft.care)}</p>
+        </div>
+      `;
+    }
+
+    content.innerHTML = `
+      <div class="detail-hero" style="background: ${escapeHtml(craft.fallbackGradient)};">
+        <img src="${escapeHtml(craft.image)}" alt="${escapeHtml(craft.name)}" onerror="this.style.opacity='0'" />
+        <div class="detail-hero__scrim"></div>
+        <div class="detail-hero__actions">
+          <button type="button" class="detail-round-btn" id="detailCloseBtn" aria-label="Close details">
+            ${ICON_CLOSE}
+          </button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="detail-round-btn" id="detailShareBtn" aria-label="Share ${escapeHtml(craft.name)}">
+              ${ICON_SHARE}
+            </button>
+            <button type="button" class="detail-round-btn ${isSaved ? 'is-saved' : ''}" data-toggle-save="${escapeHtml(craft.id)}" aria-label="${isSaved ? 'Remove' : 'Save'} ${escapeHtml(craft.name)}" aria-pressed="${isSaved}">
+              ${ICON_HEART}
+            </button>
+          </div>
+        </div>
+        <div class="detail-hero__badges">
+          <span class="badge badge--dark">${escapeHtml(craft.categoryLabel)}</span>
+          <span class="badge badge--dark">${escapeHtml(craft.state)}</span>
+          ${craft.giTag ? '<span class="badge badge--gi">GI · ' + escapeHtml(craft.giYear) + '</span>' : ''}
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <h2 class="detail-title" id="detailTitle">${escapeHtml(craft.name)}</h2>
+        <p class="detail-subtitle">${escapeHtml(craft.subtitle)} — ${escapeHtml(craft.cluster)}, ${escapeHtml(craft.state)}</p>
+
+        <div class="detail-facts">
+          <div class="fact-box">
+            <span class="fact-box__label">Materials</span>
+            <span class="fact-box__value">${escapeHtml(craft.materials)}</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-box__label">Crafting Time</span>
+            <span class="fact-box__value">${escapeHtml(craft.craftTime)}</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-box__label">Typical Range</span>
+            <span class="fact-box__value">${escapeHtml(craft.priceRange)}</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-box__label">GI Registry</span>
+            <span class="fact-box__value">${craft.giTag ? 'Registered (' + escapeHtml(craft.giYear) + ')' : 'Heritage Tradition'}</span>
+          </div>
+        </div>
+
+        <div class="detail-tabs" role="tablist" aria-label="Craft information">
+          <button type="button" class="detail-tab ${state.detailTab === 'story' ? 'is-active' : ''}" data-detail-tab="story" role="tab" aria-selected="${state.detailTab === 'story'}">Story</button>
+          <button type="button" class="detail-tab ${state.detailTab === 'process' ? 'is-active' : ''}" data-detail-tab="process" role="tab" aria-selected="${state.detailTab === 'process'}">Process</button>
+          <button type="button" class="detail-tab ${state.detailTab === 'care' ? 'is-active' : ''}" data-detail-tab="care" role="tab" aria-selected="${state.detailTab === 'care'}">Care</button>
+        </div>
+
+        <div class="detail-panel">${panelHtml}</div>
+
+        <div class="detail-footer-nav">
+          <span class="result-count">${escapeHtml(craft.regionLabel)} · ${currentIndex + 1} of ${crafts.length}</span>
+          ${nextCraft ? `<button type="button" class="btn btn--secondary" data-open-craft="${escapeHtml(nextCraft.id)}">Next: ${escapeHtml(nextCraft.name.split(' ').slice(0, 2).join(' '))} →</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    overlay.hidden = false;
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openCraft(id) {
+    if (!getCraftById(id)) return;
+    state.openCraftId = id;
+    state.detailTab = 'story';
+    renderDetailSheet();
+    const sheet = document.getElementById('detailSheet');
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closeCraft() {
+    state.openCraftId = null;
+    renderDetailSheet();
+  }
+
+  function toggleSave(id) {
+    const craft = getCraftById(id);
+    if (!craft) return;
+    if (state.savedIds.has(id)) {
+      state.savedIds.delete(id);
+      showToast(`Removed ${craft.name}`);
+    } else {
+      state.savedIds.add(id);
+      showToast(`Saved ${craft.name}`);
+    }
+    persistSaved();
+    renderExplore();
+    renderRegions();
+    renderSaved();
+    if (state.openCraftId) renderDetailSheet();
+  }
+
+  // ---------- Tab Navigation ----------
+  function switchTab(tab, updateHash = true) {
+    const validTabs = ['explore', 'regions', 'saved', 'guide'];
+    if (!validTabs.includes(tab)) tab = 'explore';
+    state.activeTab = tab;
+
+    document.querySelectorAll('.view').forEach((v) => {
+      v.classList.toggle('is-active', v.id === `view-${tab}`);
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      const isActive = btn.getAttribute('data-tab') === tab;
+      btn.classList.toggle('is-active', isActive);
+      if (btn.classList.contains('bottom-nav__item')) {
+        if (isActive) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      }
+    });
+
+    if (updateHash && location.hash !== `#${tab}`) {
+      history.replaceState(null, '', `#${tab}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- Share helper ----------
+  async function shareCraft(craft) {
+    const text = `${craft.name} (${craft.cluster}, ${craft.state}) — ${craft.subtitle}. Explored on Handiva.`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${craft.name} · Handiva`, text });
+        return;
+      } catch {
+        // User cancelled or unsupported
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Craft summary copied to clipboard');
+    } catch {
+      showToast('Ready to share: ' + craft.name);
+    }
+  }
+
+  // ---------- Event Wiring ----------
+  function bindEvents() {
+    // Theme toggle buttons
+    const themeToggle = document.getElementById('themeToggle');
+    const guideThemeBtn = document.getElementById('guideThemeBtn');
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (guideThemeBtn) guideThemeBtn.addEventListener('click', toggleTheme);
+
+    // Home brand link
+    const brandHome = document.getElementById('brandHome');
+    if (brandHome) {
+      brandHome.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('explore');
+      });
+    }
+
+    // Explore from empty saved state
+    const exploreFromSaved = document.getElementById('exploreFromSavedBtn');
+    if (exploreFromSaved) {
+      exploreFromSaved.addEventListener('click', () => switchTab('explore'));
+    }
+
+    // Search input
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    if (searchInput && clearBtn) {
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        clearBtn.hidden = !state.search.length;
+        renderExplore();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        clearBtn.hidden = true;
+        searchInput.focus();
+        renderExplore();
+      });
+    }
+
+    // GI-only filter
+    const giBtn = document.getElementById('giOnlyBtn');
+    if (giBtn) {
+      giBtn.addEventListener('click', () => {
+        state.giOnly = !state.giOnly;
+        giBtn.classList.toggle('is-active', state.giOnly);
+        giBtn.setAttribute('aria-pressed', String(state.giOnly));
+        renderExplore();
+      });
+    }
+
+    // Reset filters button
+    const resetBtn = document.getElementById('resetFiltersBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        state.search = '';
+        state.category = 'all';
+        state.giOnly = false;
+        if (searchInput) searchInput.value = '';
+        if (clearBtn) clearBtn.hidden = true;
+        if (giBtn) {
+          giBtn.classList.remove('is-active');
+          giBtn.setAttribute('aria-pressed', 'false');
+        }
+        renderExplore();
+      });
+    }
+
+    // Detail backdrop close
+    const backdrop = document.getElementById('detailBackdrop');
+    if (backdrop) backdrop.addEventListener('click', closeCraft);
+
+    // Delegated clicks across the app
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      // Navigation tabs
+      const tabBtn = target.closest('[data-tab]');
+      if (tabBtn) {
+        switchTab(tabBtn.getAttribute('data-tab'));
+        return;
+      }
+
+      // Close detail button
+      if (target.closest('#detailCloseBtn')) {
+        closeCraft();
+        return;
+      }
+
+      // Share button inside detail
+      if (target.closest('#detailShareBtn')) {
+        const craft = getCraftById(state.openCraftId);
+        if (craft) shareCraft(craft);
+        return;
+      }
+
+      // Toggle save heart
+      const saveBtn = target.closest('[data-toggle-save]');
+      if (saveBtn) {
+        e.stopPropagation();
+        toggleSave(saveBtn.getAttribute('data-toggle-save'));
+        return;
+      }
+
+      // Category pill
+      const catBtn = target.closest('[data-category]');
+      if (catBtn) {
+        state.category = catBtn.getAttribute('data-category');
+        renderExplore();
+        return;
+      }
+
+      // Region selector (chip or SVG map polygon)
+      const regionEl = target.closest('[data-select-region], .map-zone[data-region]');
+      if (regionEl) {
+        state.activeRegion = regionEl.getAttribute('data-select-region') || regionEl.getAttribute('data-region');
+        renderRegions();
+        return;
+      }
+
+      // Detail segmented tab
+      const detailTabBtn = target.closest('[data-detail-tab]');
+      if (detailTabBtn) {
+        state.detailTab = detailTabBtn.getAttribute('data-detail-tab');
+        renderDetailSheet();
+        return;
+      }
+
+      // Open craft card / hero / next craft
+      const openEl = target.closest('[data-open-craft]');
+      if (openEl) {
+        openCraft(openEl.getAttribute('data-open-craft'));
+      }
+    });
+
+    // Keyboard accessibility
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.openCraftId) {
+        closeCraft();
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element) {
+        const card = e.target.closest('[data-open-craft]');
+        if (card && e.target === card) {
+          e.preventDefault();
+          openCraft(card.getAttribute('data-open-craft'));
+        }
+      }
+    });
+
+    // Sync with browser hash navigation
+    window.addEventListener('hashchange', () => {
+      const hash = location.hash.replace('#', '');
+      if (hash) switchTab(hash, false);
+    });
+  }
+
+  // ---------- Init ----------
+  function init() {
+    applyTheme(state.theme);
+    renderExplore();
+    renderRegions();
+    renderSaved();
+    renderGuide();
+    bindEvents();
+
+    const initialHash = location.hash.replace('#', '');
+    if (initialHash) switchTab(initialHash, false);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
