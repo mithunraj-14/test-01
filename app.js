@@ -849,15 +849,27 @@
     if (state.detailTab === 'story') {
       panelHtml = `
         <div class="detail-copy-block">
-          <span class="fact-box__label">Description</span>
+          <span class="fact-box__label">Overview</span>
           <p>${escapeHtml(craft.story)}</p>
         </div>
-        ${craft.culturalImportance ? `
-        <div class="note-box note-box--cultural">
-          <h4>Cultural Importance</h4>
-          <p>${escapeHtml(craft.culturalImportance)}</p>
-        </div>` : ''}
-        <div class="note-box">
+        <div class="heritage-stack">
+          ${craft.history ? `
+          <div class="note-box note-box--history">
+            <h4>History</h4>
+            <p>${escapeHtml(craft.history)}</p>
+          </div>` : ''}
+          ${craft.tradition ? `
+          <div class="note-box note-box--tradition">
+            <h4>Tradition</h4>
+            <p>${escapeHtml(craft.tradition)}</p>
+          </div>` : ''}
+          ${craft.culturalImportance ? `
+          <div class="note-box note-box--cultural">
+            <h4>Cultural Importance</h4>
+            <p>${escapeHtml(craft.culturalImportance)}</p>
+          </div>` : ''}
+        </div>
+        <div class="note-box" style="margin-top: 12px;">
           <h4>Artisan Cluster</h4>
           <p>${escapeHtml(craft.artisanNote)}</p>
         </div>

@@ -2705,6 +2705,29 @@ img {
   color: var(--text-muted);
 }
 
+.heritage-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.heritage-stack .note-box {
+  margin-bottom: 0;
+}
+
+.note-box--history {
+  border-left-color: var(--secondary);
+  background:
+    linear-gradient(135deg, var(--secondary-soft), transparent 72%),
+    var(--bg-soft);
+}
+
+.note-box--tradition {
+  border-left-color: var(--gold);
+  background:
+    linear-gradient(135deg, var(--gold-soft), transparent 72%),
+    var(--bg-soft);
+}
+
 .note-box--cultural {
   border-left-color: var(--primary);
   background:
