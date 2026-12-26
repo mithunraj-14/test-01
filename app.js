@@ -22,7 +22,8 @@
     category: 'all',
     search: '',
     giOnly: false,
-    activeRegion: 'north',
+    activeRegion: 'south',
+    activeState: 'all',
     savedIds: loadSaved(),
     theme: loadTheme(),
     openCraftId: null,
@@ -452,13 +453,59 @@
     }
   }
 
+  function getUniqueStates() {
+    const priority = ['Tamil Nadu', 'Rajasthan', 'Kerala', 'Karnataka'];
+    const found = [...new Set(crafts.map((c) => c.state))];
+    return [
+      ...priority.filter((s) => found.includes(s)),
+      ...found.filter((s) => !priority.includes(s)).sort()
+    ];
+  }
+
+  function renderStateChips() {
+    const strip = document.getElementById('stateFilterStrip');
+    const countEl = document.getElementById('stateResultCount');
+    if (!strip) return;
+
+    const stateList = ['all', ...getUniqueStates()];
+    strip.innerHTML = stateList.map((st) => {
+      const label = st === 'all' ? 'All States' : st;
+      const isActive = state.activeState === st;
+      const count = st === 'all'
+        ? crafts.length
+        : crafts.filter((c) => c.state === st).length;
+      return `
+        <button
+          type="button"
+          class="pill ${isActive ? 'is-active' : ''}"
+          role="tab"
+          aria-selected="${isActive}"
+          data-select-state="${escapeHtml(st)}"
+        ><span>${escapeHtml(label)}</span><span class="pill__count">${count}</span></button>
+      `;
+    }).join('');
+
+    if (countEl) {
+      const shown = state.activeState === 'all'
+        ? crafts.filter((c) => c.region === state.activeRegion).length
+        : crafts.filter((c) => c.state === state.activeState).length;
+      countEl.textContent = state.activeState === 'all'
+        ? `${crafts.length} crafts across ${getUniqueStates().length} states`
+        : `${shown} ${shown === 1 ? 'craft' : 'crafts'} in ${state.activeState}`;
+    }
+  }
+
   function renderRegions() {
+    renderStateChips();
+
     const region = regions.find((r) => r.id === state.activeRegion) || regions[0];
     if (!region) return;
 
+    const usingState = state.activeState !== 'all';
+
     // Highlight SVG map zones & labels
     document.querySelectorAll('.map-zone, .map-label, .map-sublabel').forEach((el) => {
-      const isMatch = el.getAttribute('data-region') === region.id;
+      const isMatch = !usingState && el.getAttribute('data-region') === region.id;
       el.classList.toggle('is-active', isMatch);
     });
 
@@ -468,28 +515,42 @@
       chipsWrap.innerHTML = regions.map((r) => `
         <button
           type="button"
-          class="region-chip ${r.id === region.id ? 'is-active' : ''}"
+          class="region-chip ${!usingState && r.id === region.id ? 'is-active' : ''}"
           data-select-region="${escapeHtml(r.id)}"
         >${escapeHtml(r.name)}</button>
       `).join('');
     }
 
-    // Region summary
+    // Region or State summary
     const summaryEl = document.getElementById('regionSummary');
-    const regionCrafts = crafts.filter((c) => c.region === region.id);
+    const filteredCrafts = usingState
+      ? crafts.filter((c) => c.state === state.activeState)
+      : crafts.filter((c) => c.region === region.id);
+
     if (summaryEl) {
-      summaryEl.innerHTML = `
-        <p class="eyebrow">${escapeHtml(region.tagline)}</p>
-        <h2 class="region-summary__title">${escapeHtml(region.label)}</h2>
-        <p class="region-summary__states">${escapeHtml(region.states)}</p>
-        <p class="region-summary__desc">${escapeHtml(region.description)}</p>
-      `;
+      if (usingState) {
+        const clusters = [...new Set(filteredCrafts.map((c) => c.cluster))].join(' · ');
+        const regName = filteredCrafts[0] ? filteredCrafts[0].regionLabel : 'India';
+        summaryEl.innerHTML = `
+          <p class="eyebrow">${escapeHtml(regName)} · State Spotlight</p>
+          <h2 class="region-summary__title">${escapeHtml(state.activeState)}</h2>
+          <p class="region-summary__states">${escapeHtml(clusters)}</p>
+          <p class="region-summary__desc">Showing ${filteredCrafts.length} curated ${filteredCrafts.length === 1 ? 'handicraft tradition' : 'handicraft traditions'} from ${escapeHtml(state.activeState)}.</p>
+        `;
+      } else {
+        summaryEl.innerHTML = `
+          <p class="eyebrow">${escapeHtml(region.tagline)}</p>
+          <h2 class="region-summary__title">${escapeHtml(region.label)}</h2>
+          <p class="region-summary__states">${escapeHtml(region.states)}</p>
+          <p class="region-summary__desc">${escapeHtml(region.description)}</p>
+        `;
+      }
     }
 
-    // Region craft list
+    // Filtered craft list
     const grid = document.getElementById('regionCraftGrid');
     if (grid) {
-      grid.innerHTML = regionCrafts.map(renderCraftCard).join('');
+      grid.innerHTML = filteredCrafts.map(renderCraftCard).join('');
     }
   }
 
@@ -1148,9 +1209,23 @@
         return;
       }
 
+      // State filter chip
+      const stateEl = target.closest('[data-select-state]');
+      if (stateEl) {
+        const chosen = stateEl.getAttribute('data-select-state');
+        state.activeState = chosen;
+        if (chosen !== 'all') {
+          const match = crafts.find((c) => c.state === chosen);
+          if (match) state.activeRegion = match.region;
+        }
+        renderRegions();
+        return;
+      }
+
       // Region selector (chip or SVG map polygon)
       const regionEl = target.closest('[data-select-region], .map-zone[data-region]');
       if (regionEl) {
+        state.activeState = 'all';
         state.activeRegion = regionEl.getAttribute('data-select-region') || regionEl.getAttribute('data-region');
         renderRegions();
         return;

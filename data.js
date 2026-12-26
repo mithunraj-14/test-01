@@ -580,6 +580,66 @@ window.HANDIVA_CRAFTS = [
     authenticity: 'Look for crisp open-air geometry, symmetrical curls, and lightweight comfort — authentic Tarakasi feels delicate yet resilient.',
     care: 'Keep sealed in anti-tarnish zip pouches away from humidity. Buff lightly with a soft silver polishing cloth when needed.',
     artisanNote: 'Over 500 years of silver-filigree mastery earned Cuttack Tarakasi its Geographical Indication tag in 2024.'
+  },
+  {
+    id: 'aranmula-kannadi',
+    name: 'Aranmula Kannadi',
+    subtitle: 'Hand-cast alloy metal mirror with crystal-clear reflection',
+    category: 'metalwork',
+    categoryLabel: 'Metal Crafts',
+    region: 'south',
+    regionLabel: 'South India',
+    state: 'Kerala',
+    cluster: 'Aranmula, Pathanamthitta',
+    giTag: true,
+    giYear: '2004',
+    featured: false,
+    image: 'assets/aranmula-kannadi.svg',
+    fallbackGradient: 'linear-gradient(135deg, #1A2E25 0%, #29483B 55%, #C99A3B 100%)',
+    materials: 'Secret copper-tin alloy & river clay molds',
+    craftTime: '7 – 14 days per mirror',
+    priceRange: '₹2,400 – ₹28,000',
+    motifs: ['Valkannadi Crest', 'Temple Stand', 'Floral Brass Frame', 'Lotus Finial'],
+    story: 'Unlike ordinary glass mirrors that reflect from behind glass, Kerala’s Aranmula Kannadi is a front-surface metal mirror cast from a closely guarded family alloy of copper and tin. Hand-polished for days with velvet and rice-husk ash, it eliminates secondary glare.',
+    process: [
+      { title: 'Clay Mold Making', detail: 'Fine alluvial silt from the Pamba river banks shapes a two-part hollow oval mold.' },
+      { title: 'Alloy Pouring', detail: 'A precise secret ratio of copper and tin is melted and poured slowly into the kiln-fired mold.' },
+      { title: 'Fine Polishing', detail: 'Artisans rub the dark metallic disc for hours with burlap, velvet, and natural oil until mirror-bright.' },
+      { title: 'Brass Frame Mounting', detail: 'The finished oval disc is secured inside an ornate hand-cast brass flame frame.' }
+    ],
+    authenticity: 'Touch a fingertip lightly to the surface: a true Aranmula metal mirror shows zero gap between your finger and its reflection.',
+    care: 'Always handle by the brass frame and wipe gently with a clean dry velvet cloth. Never use glass sprays or abrasive powders.',
+    artisanNote: 'Historically kept as one of Kerala’s eight auspicious Vishu items (Ashtamangalya), the craft became the first product from Kerala to receive a GI tag.'
+  },
+  {
+    id: 'tanjore-painting',
+    name: 'Thanjavur Painting',
+    subtitle: '22k gold-foil sacred art inlaid with embossed gesso & gems',
+    category: 'painting',
+    categoryLabel: 'Paintings',
+    region: 'south',
+    regionLabel: 'South India',
+    state: 'Tamil Nadu',
+    cluster: 'Thanjavur',
+    giTag: true,
+    giYear: '2007',
+    featured: false,
+    image: 'assets/tanjore-painting.svg',
+    fallbackGradient: 'linear-gradient(135deg, #4A1A16 0%, #75251E 55%, #D6A43A 100%)',
+    materials: 'Jackfruit wood plank, chalk gesso, 22k gold leaf & stones',
+    craftTime: '15 – 40 days per artwork',
+    priceRange: '₹3,200 – ₹45,000+',
+    motifs: ['Prabhavali Arch', 'Sacred Lotus', 'Silk Curtains', 'Temple Pillars'],
+    story: 'Flourishing under the Maratha Nayaka courts of Thanjavur in Tamil Nadu, this luminous classical painting tradition layers rich mineral hues beside raised limestone gesso reliefs wrapped in genuine 22-karat gold foil and uncut glass gems.',
+    process: [
+      { title: 'Board & Cloth Base', detail: 'Cotton canvas is adhered tightly to a seasoned wooden plank and smoothed with fine chalk paste.' },
+      { title: 'Sketch & Gem Inlay', detail: 'Sacred arches and pillars are sketched and studded with sparkling Jaipur glass stones.' },
+      { title: 'Relief Gesso & Gold Leaf', detail: 'Thick lime paste (muck) builds crisp 3D arches before delicate sheets of 22k gold foil are pressed on.' },
+      { title: 'Classical Painting', detail: 'Deep crimson, emerald, and indigo pigments complete expressive drapery and soft shading.' }
+    ],
+    authenticity: 'Inspect the gold surfaces at a gentle angle: real Thanjavur gold foil emits a warm soft glow across raised contours rather than flat plastic shine.',
+    care: 'Keep framed behind glass out of direct afternoon sun and moisture. Dust the wooden frame softly with a dry microfiber cloth.',
+    artisanNote: 'Many master workshops along Thanjavur’s historic streets trace their artistic lineage back to the grand Chola and Nayaka temple murals.'
   }
 ];
 

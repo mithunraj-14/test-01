@@ -44,7 +44,7 @@
 
         <div class="welcome-stats" aria-label="Collection highlights">
           <div class="welcome-stat">
-            <strong>14</strong>
+            <strong>16</strong>
             <span>Traditions</span>
           </div>
           <span class="welcome-stat__sep" aria-hidden="true"></span>
@@ -54,7 +54,7 @@
           </div>
           <span class="welcome-stat__sep" aria-hidden="true"></span>
           <div class="welcome-stat">
-            <strong>13</strong>
+            <strong>15</strong>
             <span>GI Tagged</span>
           </div>
         </div>
@@ -303,15 +303,22 @@
         </div>
       </section>
 
-      <!-- EXPLORE VIEW (Regional Atlas & Clusters) -->
-      <section class="view" id="view-explore" aria-label="Explore handicrafts by region">
+      <!-- EXPLORE VIEW (Regional Atlas & States — Prompt 7) -->
+      <section class="view" id="view-explore" aria-label="Explore handicrafts by state and region">
         <div class="intro-row">
           <div>
-            <p class="eyebrow">Atlas of India</p>
-            <h1 class="page-title">Explore by region</h1>
+            <p class="eyebrow">Atlas of India · 12+ States</p>
+            <h1 class="page-title">Explore by state & region</h1>
           </div>
-          <p class="intro-copy">Tap a region on the map to discover local materials, master clusters, and signature crafts.</p>
+          <p class="intro-copy">Discover handicrafts from Tamil Nadu, Rajasthan, Kerala, Karnataka, and heritage clusters across India.</p>
         </div>
+
+        <!-- Featured State Chips (Prompt 7) -->
+        <div class="section-head section-head--tight">
+          <h2 class="section-title">Browse by Indian state</h2>
+          <span class="result-count" id="stateResultCount">16 crafts</span>
+        </div>
+        <div class="pill-strip" id="stateFilterStrip" role="tablist" aria-label="Filter handicrafts by state"></div>
 
         <div class="regions-layout">
           <!-- Interactive Stylized Region Map -->
@@ -360,7 +367,7 @@
                 <path class="map-zone" data-region="south"
                   d="M124 232 L222 238 L208 308 L170 368 L138 334 L120 278 Z" />
                 <text x="170" y="294" class="map-label" data-region="south">South</text>
-                <text x="170" y="310" class="map-sublabel" data-region="south">3 crafts</text>
+                <text x="170" y="310" class="map-sublabel" data-region="south">5 crafts</text>
               </svg>
             </div>
             <div class="region-chip-row" id="regionChips"></div>

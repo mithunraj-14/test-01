@@ -1107,6 +1107,25 @@ img {
   line-height: 1;
 }
 
+.pill__count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill.is-active .pill__count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
 /* Visual Category Grid (Prompt 6) */
 .category-grid {
   display: grid;
