@@ -7,6 +7,8 @@
 
   const STORAGE_SAVED = 'handiva_saved_v1';
   const STORAGE_THEME = 'handiva_theme_v1';
+  const STORAGE_USERS = 'handiva_users_v1';
+  const STORAGE_SESSION = 'handiva_session_v1';
 
   const crafts = window.HANDIVA_CRAFTS || [];
   const regions = window.HANDIVA_REGIONS || [];
@@ -23,7 +25,10 @@
     theme: loadTheme(),
     openCraftId: null,
     detailTab: 'story',
-    welcomeVisible: true
+    welcomeVisible: true,
+    authVisible: false,
+    authMode: 'login',
+    user: loadSession()
   };
 
   let toastTimer = null;
@@ -44,6 +49,60 @@
       localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.savedIds]));
     } catch {
       // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  function loadUsers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_USERS);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveUsers(users) {
+    try {
+      localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_SESSION);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && parsed.email ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveSession(user) {
+    state.user = user;
+    try {
+      if (user) localStorage.setItem(STORAGE_SESSION, JSON.stringify(user));
+      else localStorage.removeItem(STORAGE_SESSION);
+    } catch {
+      // Ignore storage errors
+    }
+    updateAccountUI();
+  }
+
+  function updateAccountUI() {
+    const statusText = document.getElementById('accountStatusText');
+    const actionBtn = document.getElementById('accountActionBtn');
+    if (!statusText || !actionBtn) return;
+
+    if (state.user) {
+      const label = state.user.name ? `${state.user.name} (${state.user.email})` : state.user.email;
+      statusText.textContent = `Signed in as ${label}`;
+      actionBtn.textContent = 'Log Out';
+    } else {
+      statusText.textContent = 'Browsing as Guest — sign in to save your profile locally.';
+      actionBtn.textContent = 'Login / Sign Up';
     }
   }
 
@@ -604,9 +663,15 @@
     }
   }
 
-  // ---------- Welcome Screen ----------
+  // ---------- Welcome & Auth Screens ----------
   function showWelcome(updateHash = true) {
     const screen = document.getElementById('welcomeScreen');
+    const auth = document.getElementById('authScreen');
+    if (auth) {
+      state.authVisible = false;
+      auth.classList.add('is-hidden');
+      auth.setAttribute('aria-hidden', 'true');
+    }
     if (!screen) return;
     state.welcomeVisible = true;
     screen.classList.remove('is-hidden');
@@ -619,12 +684,151 @@
 
   function dismissWelcome(targetTab = 'explore', updateHash = true) {
     const screen = document.getElementById('welcomeScreen');
-    if (!screen) return;
-    state.welcomeVisible = false;
-    screen.classList.add('is-hidden');
-    screen.setAttribute('aria-hidden', 'true');
+    if (screen) {
+      state.welcomeVisible = false;
+      screen.classList.add('is-hidden');
+      screen.setAttribute('aria-hidden', 'true');
+    }
+    const auth = document.getElementById('authScreen');
+    if (auth) {
+      state.authVisible = false;
+      auth.classList.add('is-hidden');
+      auth.setAttribute('aria-hidden', 'true');
+    }
     document.body.style.overflow = state.openCraftId ? 'hidden' : '';
     switchTab(targetTab, updateHash);
+  }
+
+  function showAuth(mode = 'login', updateHash = true) {
+    const screen = document.getElementById('welcomeScreen');
+    const auth = document.getElementById('authScreen');
+    if (screen) {
+      state.welcomeVisible = false;
+      screen.classList.add('is-hidden');
+      screen.setAttribute('aria-hidden', 'true');
+    }
+    if (!auth) return;
+    setAuthMode(mode);
+    state.authVisible = true;
+    auth.classList.remove('is-hidden');
+    auth.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (updateHash && location.hash !== '#login' && location.hash !== '#signup') {
+      history.replaceState(null, '', mode === 'signup' ? '#signup' : '#login');
+    }
+  }
+
+  function setAuthMessage(text, isSuccess = false) {
+    const msg = document.getElementById('authMessage');
+    if (!msg) return;
+    if (!text) {
+      msg.hidden = true;
+      msg.textContent = '';
+      msg.classList.remove('is-success');
+      return;
+    }
+    msg.textContent = text;
+    msg.classList.toggle('is-success', isSuccess);
+    msg.hidden = false;
+  }
+
+  function setAuthMode(mode) {
+    state.authMode = mode === 'signup' ? 'signup' : 'login';
+    const isSignup = state.authMode === 'signup';
+
+    const title = document.getElementById('authTitle');
+    const subtitle = document.getElementById('authSubtitle');
+    const nameGroup = document.getElementById('authNameGroup');
+    const passwordInput = document.getElementById('authPassword');
+    const submitBtn = document.getElementById('authSubmitBtn');
+    const switchText = document.getElementById('authSwitchText');
+    const switchBtn = document.getElementById('authSwitchBtn');
+    const loginTab = document.getElementById('tabLoginBtn');
+    const signupTab = document.getElementById('tabSignupBtn');
+
+    if (title) title.textContent = isSignup ? 'Create account' : 'Welcome back';
+    if (subtitle) {
+      subtitle.textContent = isSignup
+        ? 'Join Handiva to explore and bookmark Indian regional handicrafts.'
+        : 'Sign in with your email and password to continue exploring.';
+    }
+    if (nameGroup) nameGroup.hidden = !isSignup;
+    if (passwordInput) {
+      passwordInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+      passwordInput.placeholder = isSignup ? 'At least 6 characters' : 'Enter your password';
+    }
+    if (submitBtn) submitBtn.textContent = isSignup ? 'Sign Up' : 'Login';
+    if (switchText) switchText.textContent = isSignup ? 'Already have an account?' : 'New to Handiva?';
+    if (switchBtn) switchBtn.textContent = isSignup ? 'Login' : 'Sign Up';
+
+    if (loginTab) {
+      loginTab.classList.toggle('is-active', !isSignup);
+      loginTab.setAttribute('aria-selected', String(!isSignup));
+    }
+    if (signupTab) {
+      signupTab.classList.toggle('is-active', isSignup);
+      signupTab.setAttribute('aria-selected', String(isSignup));
+    }
+    setAuthMessage('');
+  }
+
+  function handleAuthSubmit(e) {
+    e.preventDefault();
+    const nameInput = document.getElementById('authName');
+    const emailInput = document.getElementById('authEmail');
+    const passwordInput = document.getElementById('authPassword');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+    const password = passwordInput ? passwordInput.value : '';
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setAuthMessage('Please enter a valid email address.');
+      if (emailInput) emailInput.focus();
+      return;
+    }
+
+    if (!password || password.length < 6) {
+      setAuthMessage('Password must be at least 6 characters.');
+      if (passwordInput) passwordInput.focus();
+      return;
+    }
+
+    const users = loadUsers();
+
+    if (state.authMode === 'signup') {
+      const exists = users.some((u) => u.email === email);
+      if (exists) {
+        setAuthMessage('An account with this email already exists. Please log in.');
+        return;
+      }
+      const newUser = { name: name || email.split('@')[0], email, password };
+      users.push(newUser);
+      saveUsers(users);
+      saveSession({ name: newUser.name, email: newUser.email });
+      setAuthMessage('Account created! Entering Handiva…', true);
+      showToast(`Welcome, ${newUser.name}`);
+      if (passwordInput) passwordInput.value = '';
+      setTimeout(() => dismissWelcome('explore'), 450);
+      return;
+    }
+
+    const matched = users.find((u) => u.email === email);
+    if (!matched) {
+      setAuthMessage('No account found for this email. Try signing up first.');
+      return;
+    }
+    if (matched.password !== password) {
+      setAuthMessage('Incorrect password. Please try again.');
+      if (passwordInput) passwordInput.focus();
+      return;
+    }
+
+    saveSession({ name: matched.name, email: matched.email });
+    setAuthMessage('Login successful! Entering Handiva…', true);
+    showToast(`Welcome back, ${matched.name}`);
+    if (passwordInput) passwordInput.value = '';
+    setTimeout(() => dismissWelcome('explore'), 400);
   }
 
   // ---------- Event Wiring ----------
@@ -632,7 +836,62 @@
     // Get Started button on welcome page
     const getStartedBtn = document.getElementById('getStartedBtn');
     if (getStartedBtn) {
-      getStartedBtn.addEventListener('click', () => dismissWelcome('explore'));
+      getStartedBtn.addEventListener('click', () => {
+        if (state.user) dismissWelcome('explore');
+        else showAuth('login');
+      });
+    }
+
+    // Auth controls
+    const authBackBtn = document.getElementById('authBackBtn');
+    if (authBackBtn) authBackBtn.addEventListener('click', () => showWelcome());
+
+    const authForm = document.getElementById('authForm');
+    if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+
+    const authSwitchBtn = document.getElementById('authSwitchBtn');
+    if (authSwitchBtn) {
+      authSwitchBtn.addEventListener('click', () => {
+        const nextMode = state.authMode === 'login' ? 'signup' : 'login';
+        setAuthMode(nextMode);
+      });
+    }
+
+    document.querySelectorAll('[data-auth-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setAuthMode(btn.getAttribute('data-auth-mode')));
+    });
+
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const authPasswordInput = document.getElementById('authPassword');
+    if (togglePasswordBtn && authPasswordInput) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const showing = authPasswordInput.type === 'text';
+        authPasswordInput.type = showing ? 'password' : 'text';
+        togglePasswordBtn.classList.toggle('is-visible', !showing);
+        togglePasswordBtn.setAttribute('aria-pressed', String(!showing));
+        togglePasswordBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      });
+    }
+
+    const authGuestBtn = document.getElementById('authGuestBtn');
+    if (authGuestBtn) {
+      authGuestBtn.addEventListener('click', () => {
+        showToast('Continuing as Guest');
+        dismissWelcome('explore');
+      });
+    }
+
+    const accountActionBtn = document.getElementById('accountActionBtn');
+    if (accountActionBtn) {
+      accountActionBtn.addEventListener('click', () => {
+        if (state.user) {
+          saveSession(null);
+          showToast('Signed out');
+          showAuth('login');
+        } else {
+          showAuth('login');
+        }
+      });
     }
 
     // Theme toggle buttons
@@ -790,6 +1049,8 @@
       const hash = location.hash.replace('#', '');
       if (hash === 'welcome' || !hash) {
         showWelcome(false);
+      } else if (hash === 'login' || hash === 'signup') {
+        showAuth(hash, false);
       } else {
         dismissWelcome(hash, false);
       }
@@ -803,10 +1064,13 @@
     renderRegions();
     renderSaved();
     renderGuide();
+    updateAccountUI();
     bindEvents();
 
     const initialHash = location.hash.replace('#', '');
-    if (['explore', 'regions', 'saved', 'guide'].includes(initialHash)) {
+    if (initialHash === 'login' || initialHash === 'signup') {
+      showAuth(initialHash, false);
+    } else if (['explore', 'regions', 'saved', 'guide'].includes(initialHash)) {
       dismissWelcome(initialHash, false);
     } else {
       showWelcome(false);
